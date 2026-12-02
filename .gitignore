@@ -1,0 +1,7 @@
+# Only the pages testers open are published. Results, scripts and other prototypes stay on this machine.
+*
+!.gitignore
+!index.html
+!sales-chat.html
+!common.js
+!common.css
