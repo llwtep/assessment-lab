@@ -21,11 +21,9 @@
   .bar .name { font-weight: 600; line-height: 1.2; }
   .bar .status { font-size: 13px; opacity: .85; min-height: 16px; }
   .bar .count { margin-left: auto; font-size: 12px; background: rgba(255,255,255,.18); border-radius: 10px; padding: 2px 8px; white-space: nowrap; }
-  .pin { background: #fff; border-bottom: 1px solid #d9e2dc; padding: 8px 12px; font-size: 14px; cursor: pointer; }
-  .pin .t { color: #1f5c42; font-weight: 600; }
-  .pin ul { margin: 6px 0 2px; padding-left: 18px; }
-  .pin:not(.open) ul { display: none; }
-  .pin .more { color: #6b6b6b; font-size: 12px; }
+  .pin { background: #fff6d6; border-bottom: 1px solid #ead9a0; padding: 6px 10px 7px; font-size: 13px; line-height: 1.3; }
+  .pin .t { color: #6b5200; font-weight: 700; margin-right: 4px; }
+  .pin .f { display: inline-block; background: #fff; border: 1px solid #ead9a0; border-radius: 10px; padding: 1px 7px; margin: 3px 3px 0 0; }
   .msgs { flex: 1; overflow-y: auto; padding: 12px 10px 8px; display: flex; flex-direction: column; gap: 6px; }
   .msg { position: relative; max-width: 84%; padding: 7px 11px 18px; border-radius: 14px; font-size: 16px; line-height: 1.38;
     white-space: pre-line; box-shadow: 0 1px 1px rgba(0,0,0,.08); animation: pop .18s ease-out; word-wrap: break-word; }
@@ -97,6 +95,7 @@
 const DIALOGS = [
   { id: 'D1', who: 'Дилноза', color: '#c0674a', start: [9, 12],
     role: 'Ты менеджер мебельной фабрики: кухни на заказ. Клиентка пришла из рекламы в Instagram. Сегодня 1 марта.',
+    short: ['кухня ≈ 13 млн сум', 'точная цена — после замера, ±10%', 'замер — 8 марта', '4 недели + установка 1–2 дня', 'предоплата — после замера', 'акций нет'],
     facts: ['Кухня 3 м, ЛДСП + матовый МДФ — около 13 млн сум', 'Точная цена — после замера, обычно ±10%', 'Ближайший свободный замер — 8 марта', 'Изготовление — 4 недели после замера, установка — 1–2 дня', 'Предоплата 30% — только после замера', 'Акций и скидок сейчас нет'],
     outcomes: ['Дилноза заказала кухню в другом месте.', 'Дилноза думает. Может, вернётся.', 'Дилноза записалась на замер 8 марта.'],
     turns: [
@@ -133,6 +132,7 @@ const DIALOGS = [
     ] },
   { id: 'D2', who: 'Офис-менеджер, IT-компания', color: '#4a74c0', start: [11, 40],
     role: 'Ты менеджер компании, которая возит питьевую воду в офисы (бутыли 19 л). Этот контакт ты нашёл(ла) сам(а).',
+    short: ['28 000 за бутыль (у других 25 000)', '−5% от 20 бутылей в неделю', 'заказ до 12:00 — в тот же день', 'опоздали — бутыль бесплатно', 'оплата 14 дней; 30 — с согласия руководителя', 'пробная неделя — любому'],
     facts: ['Бутыль — 28 000 сум (у конкурентов обычно 25 000)', 'Скидка 5% — от 20 бутылей в неделю', 'Заказ до 12:00 — привозим в тот же день', 'Опоздали — следующая бутыль бесплатно', 'Оплата — 14 дней; до 30 дней — только с согласия руководителя', 'Пробная неделя без договора — для любого клиента'],
     outcomes: ['Офис остался у прежнего поставщика.', 'Директор отложил решение.', 'Офис на пробной неделе с понедельника, 40 бутылей.'],
     turns: [
@@ -169,6 +169,7 @@ const DIALOGS = [
     ] },
   { id: 'D3', who: 'Малика', color: '#8a5ab0', start: [18, 5],
     role: 'Ты менеджер учебного центра. Неделю назад ты отправил(а) Малике расписание и цены курса IELTS для её сына.',
+    short: ['группа 1,2 млн/мес', '5.0 → 6.5: 4–6 месяцев', 'интенсив 2,4 млн, вдвое быстрее', 'индивидуальное 200 000', '−10% только за 3 месяца сразу', 'тест уровня и пробный — бесплатно'],
     facts: ['Обычная группа — 1,2 млн сум в месяц; с 5.0 до 6.5 обычно 4–6 месяцев', 'Интенсив — 2,4 млн в месяц, примерно вдвое быстрее', 'Индивидуальное занятие — 200 000 сум', 'Скидка 10% — только при оплате сразу за 3 месяца', 'Тест уровня и пробный урок — бесплатно, по субботам'],
     outcomes: ['Малика выбрала другой центр.', 'Малика ещё сравнивает центры.', 'Сын Малики записан на тест уровня в субботу.'],
     turns: [
@@ -206,9 +207,10 @@ const DIALOGS = [
 ];
 
 // Last chat: a colleague's conversation. Tap the manager's messages that are mistakes and say why.
-const REASONS = ['Пообещал то, чего нет в условиях', 'Нарушил правило цены или скидки', 'Упустил клиента: нет следующего шага'];
+const REASONS = ['Обещал условия, которых у магазина нет (срок, рассрочка)', 'Дал скидку не по правилам', 'Не предложил клиенту следующий шаг'];
 const REVIEW_CHAT = { id: 'D4', who: 'Клиент → Азиз (новый менеджер)', color: '#3f8f8f', start: [15, 20],
   role: 'Ты старший менеджер в магазине кондиционеров. Новичок Азиз вчера переписывался с клиентом. Найди сообщения Азиза, где он ошибся, и выбери, в чём ошибка.',
+  short: ['5,9 млн с установкой', 'установка — 3 дня после оплаты', 'гарантия 2 года', 'рассрочка 6 месяцев', 'скидка 5% — от 3 штук'],
   facts: ['Кондиционер X (до 25 кв.м) — 5,9 млн сум с установкой', 'Установка — в течение 3 дней после оплаты', 'Гарантия — 2 года', 'Рассрочка — 6 месяцев без переплаты, через банк, нужен паспорт', 'Скидка 5% — только при заказе от 3 штук'],
   msgs: [
     { from: 'in', text: 'Здравствуйте, нужен кондиционер на комнату 20 кв.м. Сколько?' },
@@ -238,11 +240,8 @@ function phoneFrame(d, n, firstText, onOpen) {
   let clock = d.start[0] * 60 + d.start[1];
   const msgs = el('div', { class: 'msgs' });
   const status = el('div', { class: 'status' }, 'в сети');
-  const more = el('span', { class: 'more' }, '(нажми, чтобы открыть)');
-  const pin = el('div', { class: 'pin' }, el('div', {}, el('span', { class: 't' }, '📌 Условия компании '), more),
-    el('ul', {}, ...d.facts.map((f) => el('li', {}, f))));
-  const setPin = (open) => { pin.classList.toggle('open', open); more.textContent = open ? '(нажми, чтобы свернуть)' : '(нажми, чтобы открыть)'; };
-  pin.onclick = () => setPin(!pin.classList.contains('open'));
+  // Always on screen: people did not open a collapsed card and then broke rules they never saw (pilot, 02.12).
+  const pin = el('div', { class: 'pin' }, el('span', { class: 't' }, '📌 Условия:'), ...d.short.map((f) => el('span', { class: 'f' }, f)));
   const phone = el('div', { class: 'phone' },
     el('div', { class: 'bar' }, el('span', { class: 'back' }, '‹'), el('div', { class: 'ava', style: `background:${d.color}` }, d.who[0]),
       el('div', {}, el('div', { class: 'name' }, d.who), status), el('span', { class: 'count' }, `чат ${n + 1} из 4`)),
@@ -264,7 +263,7 @@ function phoneFrame(d, n, firstText, onOpen) {
     el('button', { type: 'button' }, 'Открыть чат'));
   notif.querySelector('button').onclick = () => { notif.remove(); onOpen(); };
   phone.append(notif);
-  return { phone, msgs, add, bubble, clientSays, setPin, addMinutes: (m) => { clock += m; } };
+  return { phone, msgs, add, bubble, clientSays, addMinutes: (m) => { clock += m; } };
 }
 
 // Candidate: one screen per client chat. Pick exactly two actions, then send.
@@ -351,7 +350,6 @@ const reviewScreen = { id: REVIEW_CHAT.id, render(body, answer) {
     report();
   });
   f.phone.classList.add('short');
-  f.phone.querySelector('.pin .t').textContent = '📌 Условия магазина ';
   f.phone.insertBefore(el('div', { class: 'builder' }, el('div', { class: 'hint' }, 'Нажми на сообщения Азиза (зелёные), где он ошибся. Ошибок может быть несколько. Нажми ещё раз, чтобы снять.'), hint), f.phone.querySelector('.notif'));
   body.append(f.phone);
 } };
@@ -441,7 +439,7 @@ function review(answers) {
 }
 
 Lab.start({
-  id: 'sales-chat', version: 3, minutes: 10,
+  id: 'sales-chat', version: 4, minutes: 10,
   title: 'Сделка в переписке',
   intro: 'Ты — продавец. Тебе напишут три клиента: про кухню на заказ, воду в офис и курсы английского. ' +
     'На каждое сообщение выбери <b>два действия</b> — из них соберётся твой ответ. Сделать всё сразу не получится: выбирай, что важнее именно сейчас.<br><br>' +
