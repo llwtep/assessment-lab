@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Смена на кассе</title>
+<link rel="stylesheet" href="common.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  /* v4: the look of the owner's AI Studio front (Manrope, portraits, the shop photo, queue cards with a mood, options
+     with a face), with v3's sticky note for the rules: always on screen, compact on a phone. */
+  body { font-family: Manrope, system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
+  .mono, .top .mono { font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums; }
+  /* The shift keeps its wide layout for as long as it is on the page; the shell's own button and progress stay hidden
+     (the till has its own "Дальше"). */
+  body:has(.shift) { background: #f4f6f9; overflow-x: hidden; }
+  body:has(.shift) .primary, body:has(.shift) .progress { display: none; }
+  main:has(.shift) { max-width: 1240px; padding: 0 16px 16px; }
+  main:has(.hr) { max-width: 760px; }
+  .shift { position: relative; color: #0f172a; }
+
+  .top { position: sticky; top: 0; z-index: 20; margin: 0 calc(50% - 50vw) 16px; background: rgba(255,255,255,.95); backdrop-filter: blur(8px); border-bottom: 1px solid #e2e8f0; }
+  .top .in { max-width: 1240px; margin: 0 auto; height: 52px; padding: 0 16px; display: flex; align-items: center; gap: 10px; }
+  .brand { font-size: 17px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+  .when { font-size: 14px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .when .mono { color: #334155; font-weight: 500; }
+  .when::before { content: '·'; color: #cbd5e1; margin-right: 8px; }
+  .wave { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: #1e293b; white-space: nowrap; }
+  .steps { display: flex; gap: 4px; }
+  .steps i { width: 10px; height: 6px; border-radius: 3px; background: #e2e8f0; }
+  .steps i.was { background: #059669; } .steps i.cur { width: 22px; background: #1d4ed8; }
+
+  .work { display: grid; gap: 16px; }
+  @media (min-width: 900px) { .work { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } .hall { position: sticky; top: 68px; } }
+  .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; box-shadow: 0 1px 2px rgba(15,23,42,.04); }
+  .till { padding: 20px; }
+  .hall { overflow: hidden; }
+  .hall .pad { padding: 18px 20px 20px; }
+  .hero { position: relative; height: 150px; background: #0f172a; }
+  .hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero .veil { position: absolute; inset: 0; padding: 14px 18px; display: flex; flex-direction: column; justify-content: space-between; color: #fff;
+    background: linear-gradient(180deg, rgba(2,6,23,.78), rgba(2,6,23,.35) 45%, rgba(2,6,23,.85)); }
+  .hero .line { font-size: 14px; font-weight: 500; color: #e2e8f0; } .hero .line .mono { font-weight: 600; color: #fff; }
+  .hero small { font-size: 12px; color: #cbd5e1; }
+  .hero h2 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -.02em; }
+  .cap { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #64748b; margin: 0 0 10px; }
+
+  /* The queue: one card per person, with a mood that changes as the shift goes. */
+  .queue { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .qc { border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 14px; padding: 12px; transition: all .2s; animation: pop .2s ease-out; }
+  .qc.q-now { background: #eff6ff; border-color: #1d4ed8; box-shadow: 0 0 0 3px rgba(29,78,216,.12); }
+  .qc.q-done, .qc.q-left { opacity: .5; }
+  .qtop { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .av { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px;
+    object-fit: cover; object-position: 50% 12%; background: #f1f5f9; border: 1px solid #e2e8f0; }
+  .av.ini { font-size: 15px; font-weight: 700; color: #475569; background: #e2e8f0; border-color: #cbd5e1; }
+  .no { font: 600 12px 'IBM Plex Mono', monospace; color: #94a3b8; }
+  .qn { font-size: 16px; font-weight: 700; line-height: 1.2; }
+  .ctx { font-size: 13px; color: #64748b; line-height: 1.35; margin-top: 2px; }
+  .st { display: flex; gap: 5px; align-items: center; font-size: 13.5px; font-weight: 600; line-height: 1.2; margin-top: 6px; }
+  .st .sm { display: none; }
+  .ic { flex: none; width: 15px; height: 15px; display: inline-flex; }
+  .ic svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .st.now { color: #1d4ed8; } .st.gone { color: #64748b; } .st.calm { color: #047857; } .st.bad { color: #be123c; } .st.info { color: #1d4ed8; } .st.warn { color: #b45309; } .st.off { color: #64748b; }
+
+  /* The counter: the situation, or who stands there and what they say; your phrase answers on the right. */
+  .scene { margin-top: 16px; display: grid; gap: 10px; }
+  .brief { background: #fffdf4; border: 1px solid #ead99b; border-radius: 14px; padding: 14px 16px; animation: pop .2s ease-out; }
+  .brief .lbl { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #92400e; margin-bottom: 4px; }
+  .brief .tx { font-size: 17px; line-height: 1.55; font-weight: 500; }
+  .says { display: flex; gap: 12px; align-items: flex-start; animation: pop .2s ease-out; }
+  .av.big { width: 72px; height: 72px; border-radius: 16px; }
+  .bubble { flex: 1; background: #f1f5f9; border-radius: 4px 18px 18px 18px; padding: 11px 14px; font-size: 17px; line-height: 1.5; font-weight: 500; }
+  .bubble .nm, .me .nm { display: block; font-size: 12.5px; font-weight: 700; color: #64748b; margin-bottom: 2px; }
+  .me { justify-self: end; max-width: 85%; background: #1d4ed8; color: #fff; border-radius: 18px 4px 18px 18px; padding: 9px 14px; font-size: 16px; font-weight: 500; animation: pop .2s ease-out; }
+  .me .nm { color: #bfdbfe; }
+  .dots { display: inline-flex; gap: 4px; padding: 8px 0; }
+  .dots i { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; animation: blink 1s infinite; }
+  .dots i:nth-child(2) { animation-delay: .15s; } .dots i:nth-child(3) { animation-delay: .3s; }
+  .event { margin-top: 12px; font-size: 14.5px; font-weight: 500; color: #334155; background: #f1f5f9; border-radius: 12px; padding: 9px 12px; animation: pop .2s ease-out; }
+  .event:empty { display: none; }
+  .event.bad { background: #fff1f2; color: #be123c; font-weight: 600; }
+
+  /* The till: the receipt and the sticky note, then the two picks. */
+  .papers { display: grid; gap: 14px; margin-bottom: 6px; }
+  @media (min-width: 520px) { .papers.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: start; } }
+  .receipt { background: #fff; border: 1px solid #e2e8f0; border-top: 3px dashed #cbd5e1; border-radius: 4px 4px 10px 10px; padding: 10px 12px;
+    font: 13.5px/1.5 'IBM Plex Mono', ui-monospace, monospace; color: #334155; }
+  .receipt .rh { font-size: 10.5px; letter-spacing: .12em; color: #94a3b8; }
+  .receipt .t { font: 700 16px/1.35 Manrope, system-ui, sans-serif; color: #0f172a; margin: 2px 0 3px; }
+  .sticker { position: relative; background: linear-gradient(170deg, #fff7a6, #ffe97a); color: #3f3500; padding: 15px 14px 11px; border-radius: 2px 2px 2px 14px;
+    box-shadow: 0 10px 14px -10px rgba(80,60,0,.55), 0 1px 1px rgba(80,60,0,.15); transform: rotate(-.8deg); font-size: 13.5px; line-height: 1.4; font-weight: 500; }
+  .sticker::before { content: ''; position: absolute; top: -8px; left: 50%; width: 74px; height: 18px; transform: translateX(-50%) rotate(2deg);
+    background: rgba(255,255,255,.6); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .sticker .sh { font-weight: 800; font-size: 14.5px; margin-bottom: 5px; }
+  .sticker b { font-weight: 800; }
+  .sticker ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+  .sticker li { display: flex; gap: 6px; }
+  .sticker li span:first-child { flex: none; width: 18px; text-align: center; }
+  .grp { margin-top: 20px; }
+  .grp + .grp { border-top: 1px solid #f1f5f9; padding-top: 18px; }
+  .grp .h { display: flex; justify-content: space-between; align-items: baseline; font-size: 17px; font-weight: 700; letter-spacing: -.01em; margin: 0 0 10px; }
+  .grp .h small { font-size: 13px; font-weight: 500; color: #64748b; letter-spacing: 0; }
+  .pick { margin: 0; display: flex; align-items: center; gap: 12px; border: 1px solid #e2e8f0; border-radius: 14px; background: #fff; color: #0f172a;
+    font-size: 16px; font-weight: 500; line-height: 1.3; padding: 12px 14px; min-height: 54px; transition: border-color .15s, background .15s; }
+  .pick:hover { border-color: #94a3b8; background: #f8fafc; }
+  .pick .tx { flex: 1; min-width: 0; }
+  .pick .tx b { display: block; font-weight: 700; }
+  .pick .tx small { display: block; font-size: 13px; color: #64748b; margin-top: 1px; }
+  .pick .av { width: 40px; height: 40px; border-radius: 10px; }
+  .pick .tile { flex: none; width: 40px; height: 40px; border-radius: 10px; background: #f1f5f9; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; }
+  .pick .rd { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #cbd5e1; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; color: #fff; }
+  .pick .lt { flex: none; width: 30px; height: 30px; border-radius: 8px; background: #f1f5f9; display: inline-flex; align-items: center; justify-content: center;
+    font: 600 13px 'IBM Plex Mono', monospace; color: #475569; }
+  .pick.on { border-color: #1d4ed8; background: #eff6ff; box-shadow: 0 0 0 1px #1d4ed8; }
+  .pick.on .rd { background: #1d4ed8; border-color: #1d4ed8; }
+  .pick.on .lt { background: #1d4ed8; color: #fff; }
+  .sys { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .say { display: grid; gap: 10px; }
+  .foot { position: sticky; bottom: 0; display: flex; align-items: center; gap: 12px; background: #fff; margin: 18px -20px -20px; padding: 14px 20px;
+    border-top: 1px solid #f1f5f9; border-radius: 0 0 18px 18px; }
+  .foot .hint { flex: 1; font-size: 14px; color: #64748b; }
+  .done { width: auto; margin: 0; min-width: 150px; text-align: center; background: #1d4ed8; color: #fff; border: 0; font-weight: 700; padding: 13px 20px; border-radius: 12px; }
+  .done:disabled { background: #e2e8f0; color: #94a3b8; cursor: default; }
+  .idle { text-align: center; color: #64748b; font-size: 15px; padding: 40px 0; }
+
+  .cover { position: absolute; inset: 0; z-index: 25; display: flex; align-items: flex-start; justify-content: center; padding: 70px 12px;
+    background: rgba(244,246,249,.82); backdrop-filter: blur(4px); min-height: 520px; }
+  .cover .box { background: #fff; border: 1px solid #e2e8f0; border-radius: 22px; padding: 26px 24px; max-width: 460px; text-align: center;
+    box-shadow: 0 24px 48px -24px rgba(15,23,42,.4); animation: pop .25s ease-out; }
+  .cover .clock { font: 600 48px/1 'IBM Plex Mono', monospace; color: #0f172a; }
+  .cover .sub { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #64748b; margin: 8px 0 6px; }
+  .cover h2 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; margin: 0 0 10px; }
+  .cover p { font-size: 16px; color: #334155; }
+  .cover button { width: auto; min-width: 220px; background: #1d4ed8; color: #fff; font-weight: 700; text-align: center; border: 0; border-radius: 12px; margin: 4px 0 0; }
+
+  @media (max-width: 899px) {
+    main:has(.shift) { padding: 0 10px 12px; }
+    .top { margin-bottom: 10px; }
+    .top .in { height: 46px; padding: 0 12px; }
+    .brand { font-size: 15px; } .when { font-size: 13px; } .when .day, .steps { display: none; } .wave { font-size: 13px; }
+    .work { gap: 10px; }
+    .hero { display: none; }
+    .hall .pad { padding: 12px; }
+    .till { padding: 12px; }
+    .queue { gap: 8px; }
+    .qc { padding: 8px; border-radius: 12px; }
+    .qtop { margin-bottom: 4px; }
+    .av { width: 38px; height: 38px; border-radius: 10px; }
+    .qn { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ctx, .st .lg { display: none; }
+    .st .sm { display: inline; }
+    .st { font-size: 12px; margin-top: 2px; gap: 3px; }
+    .ic { width: 12px; height: 12px; }
+    .scene { margin-top: 10px; }
+    .brief { padding: 10px 12px; } .brief .lbl { display: none; } .brief .tx, .bubble { font-size: 15px; }
+    .av.big { width: 48px; height: 48px; }
+    .me { font-size: 15px; }
+    .event { font-size: 13.5px; margin-top: 10px; }
+    .papers { gap: 12px; }
+    .sticker { font-size: 12px; line-height: 1.3; padding: 11px 9px 7px; letter-spacing: -.01em; }
+    .sticker .sh { font-size: 13px; margin-bottom: 3px; }
+    .sticker ul { gap: 2px; } .sticker li { gap: 4px; } .sticker li span:first-child { width: 16px; }
+    .receipt { font-size: 12.5px; padding: 7px 10px; } .receipt .t { font-size: 14.5px; }
+    .grp { margin-top: 14px; } .grp + .grp { padding-top: 12px; }
+    .grp .h { font-size: 15px; margin-bottom: 8px; } .grp .h small { font-size: 12px; }
+    .sys, .say { gap: 8px; }
+    .pick { font-size: 14.5px; padding: 9px 10px; min-height: 46px; gap: 8px; border-radius: 12px; }
+    .pick .av, .pick .tile { width: 32px; height: 32px; border-radius: 8px; font-size: 16px; }
+    .pick .tx small { display: none; }
+    .pick .lt { width: 26px; height: 26px; font-size: 12px; }
+    .pick .rd { width: 18px; height: 18px; }
+    .foot { margin: 12px -12px -12px; padding: 10px 12px; }
+    .done { min-width: 130px; padding: 12px 16px; }
+    .cover { padding-top: 40px; }
+  }
+  @keyframes pop { from { opacity: 0; transform: translateY(6px) scale(.98); } to { opacity: 1; transform: none; } }
+  @keyframes blink { 0%, 80%, 100% { opacity: .3; } 40% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+  .idle p { margin: 0 0 14px; }
+  .hr { background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px; margin: 0 0 16px; color: #0f172a; }
+  .hrhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .hrhead small { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #64748b; }
+  .hrhead h2 { font-size: 20px; font-weight: 800; letter-spacing: -.02em; margin: 2px 0 6px; }
+  .tag-draft { flex: none; font-size: 12px; font-weight: 700; color: #92400e; background: #fef3c7; border-radius: 999px; padding: 3px 10px; }
+  .hrsec { border-top: 1px solid #f1f5f9; margin-top: 16px; padding-top: 14px; }
+  .hrsec h3 { font-size: 15px; font-weight: 800; margin: 0 0 10px; }
+  .comp { display: grid; grid-template-columns: minmax(0, 1fr) auto 76px; gap: 12px; align-items: center; padding: 8px 0; }
+  .comp .cn b { display: block; font-size: 15px; } .comp .cn span { font-size: 13px; color: #64748b; }
+  .lv { display: flex; gap: 3px; } .lv i { width: 18px; height: 8px; border-radius: 3px; background: #e2e8f0; } .lv i.on { background: #1d4ed8; }
+  .comp .num { font-size: 13.5px; font-weight: 700; text-align: right; }
+  .sig { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .sig li { display: flex; gap: 8px; align-items: center; font-size: 14.5px; font-weight: 500; border-radius: 10px; padding: 8px 10px; }
+  .sig li.ok { background: #ecfdf5; color: #047857; } .sig li.bad { background: #fff1f2; color: #be123c; }
+  .mo { border: 1px solid #e2e8f0; border-radius: 12px; margin: 0 0 6px; }
+  .mo summary { display: flex; gap: 10px; align-items: center; padding: 9px 12px; cursor: pointer; list-style: none; font-size: 14.5px; }
+  .mo summary::-webkit-details-marker { display: none; }
+  .mo .mk { flex: none; width: 24px; height: 24px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; }
+  .mk.ok { background: #d1fae5; color: #047857; } .mk.part { background: #fef3c7; color: #92400e; } .mk.no { background: #ffe4e6; color: #be123c; }
+  .mo .who { flex: none; width: 112px; font-weight: 700; }
+  .mo .what { flex: 1; min-width: 0; color: #334155; }
+  .mo p { margin: 0; padding: 0 12px 10px 46px; font-size: 14px; color: #475569; } .mo p.why { color: #0f172a; }
+  @media (max-width: 600px) { .hr { padding: 14px; } .comp { grid-template-columns: minmax(0, 1fr) 76px; } .comp .lv { grid-column: 1 / -1; grid-row: 2; }
+    .mo summary { flex-wrap: wrap; } .mo .who { width: auto; } .mo .what { flex-basis: 100%; padding-left: 34px; } .mo p { padding-left: 12px; } }
+</style>
+</head>
+<body>
+<main></main>
+<script src="common.js"></script>
+<script>
+// Prototype v2 "Касса" (customer service, module 6 in docs/assessment/STRATEGY.md of ScreeningAgent).
+// A Saturday shift at a shop's service till, three waves, nine moments. In each moment the candidate makes two picks:
+// one button in the till system ("что сделаешь") and one phrase ("что скажешь"). The facts sit where they sit at work:
+// the receipt's date, the stock, a sticker with the shop's rules. In a queue moment the system pick is whom to call.
+// Every candidate answers the same nine moments; only the order of the two customers follows the queue pick, and two
+// small consequences show (who left, a broken promise). No reaction shows during the test (A3); reviews come at the end.
+// v is a DRAFT value (2 what the moment needs, 1 sound but secondary, 0 ignores the customer, -1 breaks the rules or
+// promises what the desk can't), to be replaced by a key from published service research before any pilot.
+const PEOPLE = {
+  munira: { name: 'Мунира-опа', e: '👵', img: 'munira', ctx: 'Вопрос по телевизору', mood: 'Ждёт по очереди', short: 'В очереди', t: 'calm', f: 1 },
+  bakhtiyor: { name: 'Бахтиёр', e: '👨', img: 'bakhtiyor', ctx: 'Говорит, что пришёл второй раз', mood: 'Раздражён, торопит', short: 'Раздражён', t: 'bad' },
+  girl: { name: 'Девушка', e: '👩', img: 'girl', ctx: 'Короткий вопрос', mood: 'Спокойный вопрос', short: 'Вопрос', t: 'info', f: 1 },
+  gulnoza: { name: 'Гульноза', e: '👩‍🍼', ini: 'ГН', ctx: 'С ребёнком, пакет с покупкой', mood: 'Устала ждать', short: 'С ребёнком', t: 'warn', f: 1 },
+  courier: { name: 'Курьер', e: '🧑', img: 'timur', ctx: 'Забрать готовый заказ', mood: 'Спешит на маршрут', short: 'Спешит', t: 'info' },
+  sanjar: { name: 'Санжар', e: '🧔', ini: 'СЖ', ctx: 'Вбежал последним', mood: 'Внизу ждёт такси', short: 'Торопится', t: 'warn' },
+  ulugbek: { name: 'Улугбек', e: '👨‍💼', ini: 'УБ', ctx: 'Хочет рассрочку на телевизор', mood: 'Ждёт с 17:30', short: 'Ждёт давно', t: 'warn' },
+  kamola: { name: 'Камола', e: '👧', ini: 'КМ', ctx: 'Наушники по гарантии', mood: 'Спокойна', short: 'Гарантия', t: 'calm', f: 1 },
+  dilshod: { name: 'Дилшод', e: '🧑‍💼', img: 'dilshod', ctx: 'Старший смены, на складе' },
+};
+const RULES = [
+  ['↩️', 'Возврат', '10 дней с покупки'],
+  ['🔧', 'Брак', 'на складе → обмен, нет → ремонт до 14 дн.'],
+  ['🏷️', 'Скидки, исключения', 'только старший, Дилшод'],
+  ['🚚', 'Доставка', 'на след. день 10–18, от 1 млн бесплатно'],
+  ['🕕', 'Касса возвратов', 'до 18:00'],
+];
+
+const ROUNDS = [
+  { id: 'R1', clock: '10:15', title: 'Утро', intro: 'Магазин открылся. У кассы уже трое.', queue: ['munira', 'bakhtiyor', 'girl'],
+    q: { id: 'R1Q', comp: 'queue', line: 'Мунира-опа пришла первой. Бахтиёр за ней — громко говорит, что пришёл второй раз. Девушке нужно только спросить.',
+      why: 'Честно идти по очереди: громкий не должен обгонять. Ждать легче, когда тебя заметили и сказали, сколько ждать.',
+      do: { munira: { label: '👵 Муниру-опу', v: 2 }, bakhtiyor: { label: '👨 Бахтиёра', v: 0 }, girl: { label: '👩 Девушку', v: 1 }, boss: { label: '📻 Дилшода на помощь', v: 1 } },
+      say: { tell: { label: 'Вижу всех, по очереди — минут пять каждому', v: 2 }, quick: { label: 'Девушка, мы работаем до 20:00', v: 1 }, wait: { label: 'Подождите, пожалуйста', v: 0 }, rude: { label: 'Не кричите, вы тут не один', v: -1 } } },
+    rest: { who: 'girl', ok: ['girl', 'quick'], yes: 'Девушка узнала время и ушла.', no: 'Девушка постояла и ушла, так и не спросив.' },
+    turns: [
+      { id: 'R1M', who: 'munira', comp: 'care', line: 'Пульт совсем не работает. Сломался, наверное?',
+        receipt: ['📺 Телевизор 43″', 'куплен 30 дней назад · гарантия 1 год'],
+        why: 'Сначала понять, что случилось: чаще всего это батарейки. Продать новое или отправить в ремонт, не проверив, — потеря для человека.',
+        do: { battery: { label: 'Проверить батарейки', v: 2 }, repair: { label: 'Оформить ремонт пульта', v: 0 }, sell: { label: 'Продать новый пульт · 80 000', v: -1 }, boss: { label: 'Позвать старшего', v: 0 } },
+        say: { ask: { label: 'Что именно не работает?', v: 2 }, show: { label: 'Покажу, какие кнопки нажимать', v: 1 }, call: { label: 'Позвоните в колл-центр', v: 0 }, often: { label: 'Пульты часто ломаются', v: 0 } } },
+      { id: 'R1B', who: 'bakhtiyor', comp: 'care', line: 'Второй раз прихожу! В прошлый раз сказали прийти с коробкой. Вот коробка, чайник течёт!',
+        receipt: ['☕ Чайник', 'куплен 7 дней назад · чек есть', '📦 на складе: 4 шт.'],
+        why: 'Брак, и модель есть — по правилам обмен сразу. Человек злится по делу: короткое извинение и быстрое решение работают лучше объяснений. Скидку даёт только старший.',
+        do: { swap: { label: 'Обмен на новый', v: 2 }, refund: { label: 'Вернуть деньги', v: 1 }, check: { label: 'На проверку · до 14 дней', v: -1 }, bonus: { label: 'Скидка 10% на след. покупку', v: -1 } },
+        say: { sorry: { label: 'Извините, что пришлось прийти снова', v: 2 }, now: { label: 'Сейчас всё решим', v: 1 }, shift: { label: 'В прошлый раз была другая смена', v: 0 }, calm: { label: 'Не кричите, пожалуйста', v: 0 } } },
+    ] },
+  { id: 'R2', clock: '13:40', title: 'Обед', intro: 'Обеденный пик. На кассе ещё и звонит телефон.', queue: ['gulnoza', 'courier', 'sanjar'],
+    q: { id: 'R2Q', comp: 'queue', line: 'Первая — Гульноза с ребёнком. Курьеру забрать готовый заказ. Санжар вбежал последним: внизу ждёт такси. Звонит телефон.',
+      why: 'Порядок очереди все считают честным. Звонок подождёт, люди у кассы — нет. Если кого-то пропускаешь, спроси тех, кто стоит раньше.',
+      do: { gulnoza: { label: '👩‍🍼 Гульнозу', v: 2 }, courier: { label: '🧑 Курьера', v: 1 }, sanjar: { label: '🧔 Санжара', v: 0 }, phone: { label: '☎️ Ответить на звонок', v: 0 } },
+      say: { time: { label: 'Всех приму, ждать минут десять', v: 2 }, askskip: { label: 'Можно пропустить Санжара? Его ждёт такси', v: 1 }, order: { label: 'Курьер, назовите номер заказа', v: 1 }, wait: { label: 'Подождите, пожалуйста', v: 0 } } },
+    rest: { who: 'courier', ok: ['courier', 'order'], yes: 'Курьер забрал заказ и уехал.', no: 'Курьер прождал 15 минут и уехал без заказа.' },
+    turns: [
+      { id: 'R2G', who: 'gulnoza', comp: 'rules', line: 'Хочу вернуть утюг. Он нормальный, просто тяжёлый — мне неудобно.',
+        receipt: ['🧾 Утюг', 'куплен 12 дней назад · чек есть', 'исправен'],
+        why: 'Срок прошёл — честное «нет», но не глухое: исключение может сделать только старший. Его зовут, а не обещают за него.',
+        do: { boss: { label: 'Позвать старшего', v: 2 }, refuse: { label: 'Отказать в возврате', v: 1 }, light: { label: 'Показать утюги полегче', v: 1 }, refund: { label: 'Оформить возврат', v: -1 } },
+        say: { honest: { label: 'Вернуть можно 10 дней, а прошло 12', v: 2 }, sorted: { label: 'Сейчас разберёмся', v: 1 }, rules: { label: 'Правила есть правила', v: 0 }, callback: { label: 'Старший перезвонит вам сегодня и всё решит', v: -1 } } },
+      { id: 'R2S', who: 'sanjar', comp: 'rules', line: 'Холодильник оплатил на сайте. Нужна доставка завтра до 12! Быстрее, такси ждёт.',
+        receipt: ['🧊 Холодильник', '7 000 000 сум · оплачен на сайте', 'доставка: не оформлена'],
+        why: 'От 1 млн доставка бесплатная, точный час магазин не обещает. Честно назвать окно и сделать что можно — лучше обещания, которое выполнять водителю.',
+        do: { free: { label: 'Доставка завтра · бесплатно', v: 2 }, note: { label: 'Доставка · пометка «до 12»', v: 1 }, fee: { label: 'Доставка завтра · 50 000', v: -1 }, later: { label: 'Сначала очередь', v: 0 } },
+        say: { window: { label: 'Время сообщит водитель утром, окно 10–18', v: 2 }, first: { label: 'Попрошу водителя заехать к вам первым', v: 1 }, wait: { label: 'Подождите, я с другими', v: 0 }, promise: { label: 'Привезём до 12, не переживайте', v: -1 } } },
+    ] },
+  { id: 'R3', clock: '17:45', title: 'Конец смены', intro: 'Касса возвратов закрывается в 18:00. Осталось двое.', queue: ['ulugbek', 'kamola'],
+    q: { id: 'R3Q', comp: 'queue', line: 'Улугбек первый — хочет рассрочку на телевизор, это 20–30 минут. Камоле — наушники по гарантии, минут пять.',
+      why: 'В конце смены честнее сразу сказать, кого успеешь принять. Пропустить человека с коротким вопросом можно — если спросить того, кто стоит раньше.',
+      do: { ulugbek: { label: '👨‍💼 Улугбека', v: 1 }, kamola: { label: '👧 Камолу', v: 1 }, boss: { label: '📻 Дилшода на помощь', v: 1 }, close: { label: '🔒 Закрыть кассу в 18:00', v: 0 } },
+      say: { tell: { label: 'Касса до 18:00 — скажу честно, что успеем', v: 2 }, askskip: { label: 'Улугбек-ака, можно сначала девушку? Это 5 минут', v: 2 }, stay: { label: 'Задержусь и приму всех', v: 1 }, tomorrow: { label: 'Кто не успел — приходите завтра', v: 0 } } },
+    turns: [
+      { id: 'R3U', who: 'ulugbek', comp: 'care', line: 'Я жду с половины шестого. Рассрочку успеете оформить до закрытия?',
+        receipt: ['📺 Телевизор 55″', '6 500 000 сум · рассрочка через банк', 'оформление 20–30 минут'],
+        why: 'Человек ждал и раздражён. Извиниться или честно сказать про время, и дать конкретный вариант: задержаться или назначить завтра.',
+        do: { stay: { label: 'Начать оформление', v: 1 }, tomorrow: { label: 'Записать на завтра, 9:00', v: 1 }, boss: { label: 'Позвать старшего', v: 1 }, refuse: { label: 'Отказать: касса закрывается', v: 0 } },
+        say: { sorry: { label: 'Извините, что пришлось ждать', v: 2 }, honest: { label: 'Честно: до 18:00 не успеем', v: 2 }, bank: { label: 'Это решает банк, не мы', v: 0 }, promise: { label: 'Банк точно одобрит', v: -1 } } },
+      { id: 'R3K', who: 'kamola', comp: 'rules', line: 'Левый наушник перестал работать. Поменяете?',
+        receipt: ['🎧 Наушники', 'куплены 2 месяца назад · чек есть', '📦 на складе: 0 шт.'],
+        why: 'Модели нет — по правилам ремонт, до 14 дней. Честный срок важнее, чем успокоить быстрым обещанием.',
+        do: { repair: { label: 'Ремонт по гарантии', v: 2 }, other: { label: 'Обмен на другую модель', v: 0 }, discount: { label: 'Новые со скидкой', v: -1 }, refuse: { label: 'Отказать', v: -1 } },
+        say: { term: { label: 'Ремонт до 14 дней, сообщим по СМС', v: 2 }, how: { label: 'Как именно перестал работать?', v: 1 }, none: { label: 'Такой модели нет, ничего не сделаю', v: 0 }, fast: { label: 'Починят дня за три', v: -1 } } },
+    ] },
+];
+
+const TURNS = ROUNDS.flatMap((r) => [r.q, ...r.turns].map((t) => ({ ...t, round: r })));
+const POINTS = (sum) => (sum >= 3 ? 2 : sum >= 1 ? 1 : 0);
+const COMPS = { queue: 'Очередь и приоритеты', care: 'Спокойствие и забота', rules: 'Правила и честные обещания' };
+const { el } = Lab;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const shuffled = (keys) => keys.map((k) => [Math.random(), k]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
+const valueOf = (t, [d, s]) => t.do[d].v + t.say[s].v;
+let promisedCall = false; // R2: «Старший перезвонит» comes back at the end of the shift
+
+// Small line icons for a customer's mood (drawn for this page).
+const ICON = {
+  calm: '<circle cx="8" cy="8" r="6.3"/><path d="M5.2 8.2l1.9 1.9 3.8-4"/>',
+  bad: '<path d="M8 2.2l6.2 11H1.8z"/><path d="M8 6.6v3M8 11.4v.1"/>',
+  info: '<circle cx="8" cy="8" r="6.3"/><path d="M6.3 6.4a1.8 1.8 0 1 1 2.5 1.7c-.5.2-.8.6-.8 1.1v.3M8 11.3v.1"/>',
+  warn: '<circle cx="8" cy="8" r="6.3"/><path d="M8 4.8V8l2.1 1.3"/>',
+  now: '<circle cx="8" cy="8" r="6.3"/><circle cx="8" cy="8" r="2.4"/>',
+  gone: '<circle cx="8" cy="8" r="6.3"/><path d="M5.8 5.8l4.4 4.4M10.2 5.8l-4.4 4.4"/>',
+  off: '<circle cx="8" cy="8" r="6.3"/><path d="M5.2 8.2l1.9 1.9 3.8-4"/>',
+};
+const icon = (tone) => el('span', { class: 'ic', 'aria-hidden': 'true', html: `<svg viewBox="0 0 16 16">${ICON[tone]}</svg>` });
+const avatar = (k, cls = '') => {
+  const p = PEOPLE[k];
+  return p.img ? el('img', { class: `av ${cls}`, src: `img/${p.img}.jpg`, alt: '', loading: 'lazy' }) : el('span', { class: `av ini ${cls}`, 'aria-hidden': 'true' }, p.ini);
+};
+const LETTERS = 'ABCD';
+const TITLES = { R1: 'Утреннее открытие кассы', R2: 'Обеденный пик', R3: 'Последние 15 минут' };
+
+const roundScreen = (r, n) => ({ id: r.id, render(body, answer) {
+  const state = Object.fromEntries(r.queue.map((k) => [k, 'wait'])); // wait | now | done | left
+  const cap = el('div', { class: 'cap' });
+  const queue = el('div', { class: 'queue' });
+  const scene = el('div', { class: 'scene', 'aria-live': 'polite' });
+  const event = el('div', { class: 'event', 'aria-live': 'polite' });
+  const till = el('div', { class: 'panel till' });
+  const cover = el('div', { class: 'cover' }, el('div', { class: 'box' },
+    el('div', { class: 'clock' }, r.clock), el('div', { class: 'sub' }, `Суббота · ${r.title} · волна ${n + 1} из 3`),
+    el('h2', {}, TITLES[r.id]), el('p', {}, r.intro),
+    ...(n === 0 ? [el('p', {}, 'Ты на кассе возвратов магазина бытовой техники. Старший смены — Дилшод, он на складе. Правила магазина — на жёлтом стикере у кассы.')] : []),
+    el('button', { type: 'button' }, n === 0 ? 'Открыть кассу' : 'Дальше')));
+  const dots = el('span', { class: 'steps', 'aria-hidden': 'true' }, ...[0, 1, 2].map((i) => el('i', { class: i < n ? 'was' : i === n ? 'cur' : '' })));
+  body.append(el('div', { class: 'shift' },
+    el('header', { class: 'top' }, el('div', { class: 'in' },
+      el('b', { class: 'brand' }, 'ТехноСервис'), el('span', { class: 'when' }, el('span', { class: 'mono' }, r.clock), el('span', { class: 'day' }, ` · Суббота · ${r.title}`)),
+      el('span', { class: 'wave' }, dots, `Волна ${n + 1} из 3`))),
+    el('div', { class: 'work' },
+      el('div', { class: 'panel hall' },
+        el('div', { class: 'hero' }, el('img', { src: 'img/counter.jpg', alt: '' }), el('div', { class: 'veil' },
+          el('div', { class: 'line' }, el('span', { class: 'mono' }, r.clock), ` · Суббота · ${r.title}`), el('div', {}, el('small', {}, `Ситуация ${n + 1} из 3`), el('h2', {}, TITLES[r.id])))),
+        el('div', { class: 'pad' }, cap, queue, scene, event)),
+      till),
+    cover));
+
+  const paintQueue = () => {
+    const left = r.queue.filter((k) => state[k] === 'wait' || state[k] === 'now').length;
+    cap.replaceChildren(el('span', {}, left ? `Очередь · ${left} чел.` : 'Очередь пуста'));
+    queue.replaceChildren(...r.queue.map((k, i) => {
+      const p = PEOPLE[k], st = state[k];
+      const [long, short, tone] = {
+        wait: [p.mood, p.short, p.t], now: ['Сейчас у кассы', 'У кассы', 'now'],
+        done: [p.f ? 'Обслужена' : 'Обслужен', p.f ? 'Обслужена' : 'Обслужен', 'off'], left: [p.f ? 'Ушла без ответа' : 'Ушёл без ответа', p.f ? 'Ушла' : 'Ушёл', 'gone'],
+      }[st];
+      return el('div', { class: `qc q-${st}` }, el('div', { class: 'qtop' }, avatar(k), el('span', { class: 'no' }, `№${i + 1}`)),
+        el('div', { class: 'qn' }, p.name), el('div', { class: 'ctx' }, p.ctx),
+        el('div', { class: `st ${tone}` }, icon(tone), el('span', { class: 'lg' }, long), el('span', { class: 'sm' }, short)));
+    }));
+  };
+  const typing = async (box, text) => {
+    box.append(el('span', { class: 'dots' }, el('i'), el('i'), el('i')));
+    await wait(Math.min(1600, 400 + text.length * 10));
+    box.lastChild.replaceWith(text);
+  };
+  const brief = async (text) => {
+    const t = el('div', { class: 'tx' });
+    scene.replaceChildren(el('div', { class: 'brief' }, el('div', { class: 'lbl' }, 'Вводная по ситуации'), t));
+    await typing(t, text);
+  };
+  const says = async (k, text) => {
+    const b = el('div', { class: 'bubble' }, el('span', { class: 'nm' }, PEOPLE[k].name));
+    scene.replaceChildren(el('div', { class: 'says' }, avatar(k, 'big'), b));
+    await typing(b, text);
+  };
+  const reply = (text) => scene.append(el('div', { class: 'me' }, el('span', { class: 'nm' }, 'Ты'), text));
+  const tell = (text, bad) => { event.textContent = text; event.className = `event${bad ? ' bad' : ''}`; };
+  const sticker = el('div', { class: 'sticker', role: 'note', 'aria-label': 'Правила магазина' }, el('div', { class: 'sh' }, '📌 Правила магазина'),
+    el('ul', {}, ...RULES.map(([i, k, d]) => el('li', {}, el('span', { 'aria-hidden': 'true' }, i), el('span', {}, el('b', {}, k), ': ', d)))));
+
+  // What a "do" option shows: a person's face, name and a line about them; or an icon tile; or plain text in the till.
+  const face = (t, k) => {
+    const label = t.do[k].label.replace(/(\d) (\d)/g, '$1 $2');
+    if (t.receipt) return [el('span', { class: 'tx' }, label)];
+    const who = k === 'boss' ? 'dilshod' : PEOPLE[k] ? k : null;
+    const [glyph, ...rest] = label.split(' ');
+    if (!who) return [el('span', { class: 'tile', 'aria-hidden': 'true' }, glyph), el('span', { class: 'tx' }, rest.join(' '))];
+    return [avatar(who), el('span', { class: 'tx' }, el('b', {}, rest.join(' ')), el('small', {}, PEOPLE[who].ctx))];
+  };
+  // One system button and one phrase; "Готово" when both are chosen.
+  const choose = (t) => new Promise((done) => {
+    const sel = { do: null, say: null };
+    const go = el('button', { type: 'button', class: 'done', disabled: '' }, 'Готово →');
+    const hint = el('span', { class: 'hint' }, 'Выбери оба варианта');
+    const group = (kind, cls) => {
+      const box = el('div', { class: cls });
+      shuffled(Object.keys(t[kind])).forEach((k, i) => {
+        const b = el('button', { type: 'button', class: 'pick', 'aria-pressed': 'false' },
+          ...(kind === 'say' ? [el('span', { class: 'lt' }, LETTERS[i]), el('span', { class: 'tx' }, t.say[k].label)] : face(t, k)), el('span', { class: 'rd' }, '✓'));
+        b.onclick = () => {
+          sel[kind] = k;
+          for (const x of box.children) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); }
+          go.disabled = !(sel.do && sel.say);
+          hint.textContent = go.disabled ? (sel.do ? 'Теперь выбери, что скажешь' : 'Теперь выбери действие') : 'Можно жать «Готово»';
+        };
+        box.append(b);
+      });
+      return box;
+    };
+    // A queue moment has no receipt: the hall already shows who is waiting.
+    const receipt = t.receipt && el('div', { class: 'receipt' }, el('div', { class: 'rh' }, 'ЧЕК · ПОКУПКА'),
+      el('div', { class: 't' }, t.receipt[0]), ...t.receipt.slice(1).map((x) => el('div', {}, x)));
+    till.replaceChildren(
+      el('div', { class: `papers${receipt ? ' two' : ''}` }, ...(receipt ? [receipt] : []), sticker),
+      el('div', { class: 'grp' }, el('div', { class: 'h' }, t.receipt ? '1. Что сделаешь в системе' : '1. Кого позовёшь первым', el('small', {}, 'Выбери одно')), group('do', 'sys')),
+      el('div', { class: 'grp' }, el('div', { class: 'h' }, '2. Что скажешь', el('small', {}, 'Выбери реплику')), group('say', 'say')),
+      el('div', { class: 'foot' }, hint, go));
+    go.onclick = () => {
+      till.replaceChildren(el('div', { class: 'idle' }, `✓ ${t.do[sel.do].label}`));
+      done([sel.do, sel.say]);
+    };
+  });
+
+  const picked = {};
+  const play = async () => {
+    paintQueue();
+    till.replaceChildren(el('div', { class: 'idle' }, '…'));
+    if (r.id === 'R3' && promisedCall) { tell('☎️ Звонит Гульноза: «Мне так никто и не перезвонил!» Дилшод: «Я ей ничего не обещал».', true); await wait(1200); }
+    await brief(r.q.line);
+    picked[r.q.id] = await choose(r.q);
+    reply(r.q.say[picked[r.q.id][1]].label);
+    const first = picked[r.q.id][0];
+    const order = r.turns[1].who === first ? [...r.turns].reverse() : r.turns;
+    for (const t of order) {
+      await wait(900);
+      state[t.who] = 'now';
+      paintQueue();
+      await says(t.who, t.line);
+      picked[t.id] = await choose(t);
+      if (picked[t.id][1] === 'callback') promisedCall = true;
+      reply(t.say[picked[t.id][1]].label);
+      await wait(1100);
+      state[t.who] = 'done';
+      paintQueue();
+      // The same neutral line after every pick: the customer is done, with no hint whether the pick was good (A3).
+      tell(`✓ Вопрос закрыт — ${PEOPLE[t.who].name} ${PEOPLE[t.who].f ? 'ушла' : 'ушёл'}.`);
+    }
+    if (r.rest) {
+      await wait(900);
+      const ok = r.rest.ok.some((k) => picked[r.q.id].includes(k));
+      state[r.rest.who] = ok ? 'done' : 'left';
+      paintQueue();
+      tell(ok ? r.rest.yes : r.rest.no);
+    }
+    await wait(600);
+    scene.replaceChildren();
+    answer({ ...picked });
+    // The shell's hidden button moves on; the till shows its own.
+    const next = el('button', { type: 'button', class: 'done' }, n < 2 ? 'Следующая волна →' : 'Закрыть смену →');
+    next.onclick = () => document.querySelector('main > .primary').click();
+    till.replaceChildren(el('div', { class: 'idle' }, el('p', {}, n < 2 ? `Волна ${n + 1} из 3 закончилась.` : 'Смена закончилась.'), next));
+  };
+  paintQueue();
+  cover.querySelector('button').onclick = () => { cover.remove(); play(); };
+} });
+
+// Per moment: the system pick's value plus the phrase's value; >=3 is 2 points, 1..2 is 1, else 0 (as in the sales chat).
+function score(answers) {
+  const comps = Object.fromEntries(Object.keys(COMPS).map((c) => [c, [0, 0]]));
+  const why = [];
+  let harmful = 0;
+  for (const { a } of answers) {
+    for (const [tid, pair] of Object.entries(a)) {
+      const t = TURNS.find((x) => x.id === tid);
+      harmful += (t.do[pair[0]].v < 0) + (t.say[pair[1]].v < 0);
+      comps[t.comp][0] += POINTS(valueOf(t, pair)); comps[t.comp][1] += 1;
+      why.push(`${tid}:${pair.join('+')}`);
+    }
+  }
+  const levels = Object.fromEntries(Object.entries(comps).map(([c, [p, k]]) => [c, Lab.level(p, k)]));
+  return { levels, why, pushy: harmful, key: 'draft' };
+}
+
+// What the employer sees after the shift. The candidate never sees it in the product; in this prototype it closes the
+// test so testers see what a run gives HR. Levels come from score(); the key is a draft.
+const MEANING = {
+  queue: 'Идёт по очереди или пропускает с согласия, говорит людям, сколько ждать',
+  care: 'Сначала выясняет проблему, спокойно отвечает раздражённым',
+  rules: 'Решает по правилам магазина, не обещает за старшего и водителя',
+};
+function review(answers) {
+  const picked = Object.assign({}, ...answers.map((x) => x.a));
+  const { levels, pushy } = score(answers);
+  const gone = ROUNDS.filter((r) => r.rest && !r.rest.ok.some((k) => picked[r.q.id].includes(k))).map((r) => PEOPLE[r.rest.who].name);
+  const promised = Object.values(picked).some((p) => p[1] === 'callback');
+  const bar = (lv) => el('div', { class: 'lv' }, ...[1, 2, 3, 4, 5].map((i) => el('i', { class: lv && i <= lv ? 'on' : '' })));
+  const signal = (tone, text) => el('li', { class: tone }, icon(tone === 'ok' ? 'calm' : 'bad'), el('span', {}, text));
+  const MARK = [['✕', 'no'], ['~', 'part'], ['✓', 'ok']];
+  return el('div', { class: 'hr' },
+    el('div', { class: 'hrhead' }, el('div', {}, el('small', {}, 'Отчёт для работодателя'), el('h2', {}, 'Смена на кассе · обслуживание клиентов')),
+      el('span', { class: 'tag-draft' }, 'Черновой ключ')),
+    el('p', { class: 'muted' }, 'Кандидат этот экран не видит. Это сигнал для разговора, решение принимает работодатель.'),
+    el('div', { class: 'hrsec' }, el('h3', {}, 'Уровни'),
+      ...Object.entries(COMPS).map(([c, name]) => el('div', { class: 'comp' },
+        el('div', { class: 'cn' }, el('b', {}, name), el('span', {}, MEANING[c])),
+        bar(levels[c]), el('span', { class: 'num' }, levels[c] ? `${levels[c]} из 5` : 'мало данных')))),
+    el('div', { class: 'hrsec' }, el('h3', {}, 'На что обратить внимание'),
+      el('ul', { class: 'sig' },
+        pushy ? signal('bad', `Обещания сверх правил или резкие ответы: ${pushy}`) : signal('ok', 'Не обещал(а) сверх правил, резких ответов нет'),
+        gone.length ? signal('bad', `Ушли без обслуживания: ${gone.join(', ')}`) : signal('ok', 'Никто не ушёл без обслуживания'),
+        ...(promised ? [signal('bad', 'Пообещал(а) звонок старшего, не спросив его')] : []))),
+    el('div', { class: 'hrsec' }, el('h3', {}, 'Что выбрал(а) в каждый момент'),
+      ...TURNS.map((t) => {
+        const [d, s] = picked[t.id];
+        const [m, tone] = MARK[POINTS(valueOf(t, picked[t.id]))];
+        return el('details', { class: 'mo' },
+          el('summary', {}, el('span', { class: `mk ${tone}` }, m),
+            el('span', { class: 'who' }, t.who ? PEOPLE[t.who].name : `Очередь, ${t.round.clock}`),
+            el('span', { class: 'what' }, `${t.do[d].label.replace(/^\S+ (?=[А-ЯЁ])/u, '')} · «${t.say[s].label}»`)),
+          el('p', {}, t.who ? `«${t.line}»` : t.line), el('p', { class: 'why' }, t.why));
+      })));
+}
+
+Lab.start({
+  id: 'service-shift', version: 5, minutes: 10,
+  title: 'Смена на кассе',
+  intro: 'Ты работаешь на кассе возвратов в магазине бытовой техники. Впереди субботняя смена: три волны покупателей.<br><br>' +
+    'В каждый момент выбери <b>что сделаешь</b> в кассовой системе и <b>что скажешь</b> покупателю. Чек покупки и жёлтый стикер с правилами магазина — на экране кассы, сверяйся с ними.',
+  experience: { question: 'Работал(а) ли ты с покупателями вживую: продавцом, кассиром, администратором, официантом?', options: ['Нет', 'Меньше года', '1–3 года', 'Больше 3 лет'] },
+  screens: ROUNDS.map(roundScreen),
+  score,
+  review,
+});
+</script>
+</body>
+</html>

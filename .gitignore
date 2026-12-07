@@ -2,6 +2,8 @@
 *
 !.gitignore
 !index.html
-!sales-chat.html
+!service-shift.html
+!img/
+!img/*.jpg
 !common.js
 !common.css
