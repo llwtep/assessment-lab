@@ -20,8 +20,7 @@
   body:has(.shift) { background: #f4f6f9; overflow-x: hidden; }
   body:has(.shift) .primary, body:has(.shift) .progress { display: none; }
   main:has(.shift) { max-width: 1240px; padding: 0 16px 16px; }
-  main:has(.hr) { max-width: 760px; }
-  .shift { position: relative; color: #0f172a; }
+    .shift { position: relative; color: #0f172a; }
 
   .top { position: sticky; top: 0; z-index: 20; margin: 0 calc(50% - 50vw) 16px; background: rgba(255,255,255,.95); backdrop-filter: blur(8px); border-bottom: 1px solid #e2e8f0; }
   .top .in { max-width: 1240px; margin: 0 auto; height: 52px; padding: 0 16px; display: flex; align-items: center; gap: 10px; }
@@ -86,7 +85,7 @@
   .event.bad { background: #fff1f2; color: #be123c; font-weight: 600; }
 
   /* The till: the receipt and the sticky note, then the two picks. */
-  .papers { display: grid; gap: 14px; margin-bottom: 6px; }
+  .papers { display: grid; gap: 18px; margin-bottom: 6px; }
   @media (min-width: 520px) { .papers.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: start; } }
   .receipt { background: #fff; border: 1px solid #e2e8f0; border-top: 3px dashed #cbd5e1; border-radius: 4px 4px 10px 10px; padding: 10px 12px;
     font: 13.5px/1.5 'IBM Plex Mono', ui-monospace, monospace; color: #334155; }
@@ -106,7 +105,7 @@
   .grp .h { display: flex; justify-content: space-between; align-items: baseline; font-size: 17px; font-weight: 700; letter-spacing: -.01em; margin: 0 0 10px; }
   .grp .h small { font-size: 13px; font-weight: 500; color: #64748b; letter-spacing: 0; }
   .pick { margin: 0; display: flex; align-items: center; gap: 12px; border: 1px solid #e2e8f0; border-radius: 14px; background: #fff; color: #0f172a;
-    font-size: 16px; font-weight: 500; line-height: 1.3; padding: 12px 14px; min-height: 54px; transition: border-color .15s, background .15s; }
+    font-size: 16px; font-weight: 500; line-height: 1.3; padding: 10px 14px; min-height: 48px; transition: border-color .15s, background .15s; }
   .pick:hover { border-color: #94a3b8; background: #f8fafc; }
   .pick .tx { flex: 1; min-width: 0; }
   .pick .tx b { display: block; font-weight: 700; }
@@ -120,6 +119,7 @@
   .pick.on .rd { background: #1d4ed8; border-color: #1d4ed8; }
   .pick.on .lt { background: #1d4ed8; color: #fff; }
   .sys { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 600px) { .sys { grid-template-columns: 1fr; } }
   .say { display: grid; gap: 10px; }
   .foot { position: sticky; bottom: 0; display: flex; align-items: center; gap: 12px; background: #fff; margin: 18px -20px -20px; padding: 14px 20px;
     border-top: 1px solid #f1f5f9; border-radius: 0 0 18px 18px; }
@@ -183,127 +183,348 @@
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
   .idle p { margin: 0 0 14px; }
-  .hr { background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px; margin: 0 0 16px; color: #0f172a; }
-  .hrhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-  .hrhead small { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #64748b; }
-  .hrhead h2 { font-size: 20px; font-weight: 800; letter-spacing: -.02em; margin: 2px 0 6px; }
-  .tag-draft { flex: none; font-size: 12px; font-weight: 700; color: #92400e; background: #fef3c7; border-radius: 999px; padding: 3px 10px; }
-  .hrsec { border-top: 1px solid #f1f5f9; margin-top: 16px; padding-top: 14px; }
-  .hrsec h3 { font-size: 15px; font-weight: 800; margin: 0 0 10px; }
-  .comp { display: grid; grid-template-columns: minmax(0, 1fr) auto 76px; gap: 12px; align-items: center; padding: 8px 0; }
-  .comp .cn b { display: block; font-size: 15px; } .comp .cn span { font-size: 13px; color: #64748b; }
-  .lv { display: flex; gap: 3px; } .lv i { width: 18px; height: 8px; border-radius: 3px; background: #e2e8f0; } .lv i.on { background: #1d4ed8; }
-  .comp .num { font-size: 13.5px; font-weight: 700; text-align: right; }
-  .sig { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-  .sig li { display: flex; gap: 8px; align-items: center; font-size: 14.5px; font-weight: 500; border-radius: 10px; padding: 8px 10px; }
-  .sig li.ok { background: #ecfdf5; color: #047857; } .sig li.bad { background: #fff1f2; color: #be123c; }
-  .mo { border: 1px solid #e2e8f0; border-radius: 12px; margin: 0 0 6px; }
-  .mo summary { display: flex; gap: 10px; align-items: center; padding: 9px 12px; cursor: pointer; list-style: none; font-size: 14.5px; }
-  .mo summary::-webkit-details-marker { display: none; }
-  .mo .mk { flex: none; width: 24px; height: 24px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; }
-  .mk.ok { background: #d1fae5; color: #047857; } .mk.part { background: #fef3c7; color: #92400e; } .mk.no { background: #ffe4e6; color: #be123c; }
-  .mo .who { flex: none; width: 112px; font-weight: 700; }
-  .mo .what { flex: 1; min-width: 0; color: #334155; }
-  .mo p { margin: 0; padding: 0 12px 10px 46px; font-size: 14px; color: #475569; } .mo p.why { color: #0f172a; }
-  @media (max-width: 600px) { .hr { padding: 14px; } .comp { grid-template-columns: minmax(0, 1fr) 76px; } .comp .lv { grid-column: 1 / -1; grid-row: 2; }
-    .mo summary { flex-wrap: wrap; } .mo .who { width: auto; } .mo .what { flex-basis: 100%; padding-left: 34px; } .mo p { padding-left: 12px; } }
+  /* v6: patience bars, the shouting customer, the boss line on the sticker. */
+  .pat { display: flex; gap: 3px; margin-top: 7px; }
+  .pat i { flex: 1; height: 5px; border-radius: 3px; background: #e2e8f0; transition: background .3s; }
+  .pat.g i.on { background: #10b981; } .pat.a i.on { background: #f59e0b; } .pat.r i.on { background: #e11d48; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hintpat { display: flex; align-items: center; gap: 10px; justify-content: center; font-size: 15px !important; color: #475569 !important; }
+  .hintpat .pat { width: 52px; flex: none; margin: 0; }
+  .qc.q-loud { border-color: #e11d48; background: #fff1f2; animation: shake .5s ease-in-out 2; }
+  .says.loud .bubble { background: #ffe4e6; color: #881337; font-weight: 700; }
+  .alarm { display: flex; gap: 8px; align-items: center; background: #fff1f2; color: #be123c; font-weight: 700; font-size: 15px; border-radius: 12px; padding: 9px 12px; margin-bottom: 14px; }
+  .me.mute { background: #e2e8f0; color: #475569; font-style: italic; } .me.mute .nm { color: #64748b; }
+  .patw { margin-top: 7px; } .patw .pl { display: block; font-size: 11.5px; font-weight: 600; color: #64748b; margin-bottom: 3px; }
+  .patw.r .pl { color: #be123c; } .patw .pat { margin-top: 0; } .patw .pat i { height: 7px; }
+  .alarm.info { background: #fffbeb; color: #b45309; }
+  details.sticker > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; }
+  details.sticker > summary::-webkit-details-marker { display: none; }
+  details.sticker > summary::after { content: 'свернуть ▴'; font-size: 12px; font-weight: 600; opacity: .6; }
+  details.sticker:not([open]) > summary::after { content: 'открыть ▾'; }
+  html[lang=en] details.sticker > summary::after { content: 'hide ▴'; } html[lang=en] details.sticker:not([open]) > summary::after { content: 'show ▾'; }
+  html[lang=uz] details.sticker > summary::after { content: 'yopish ▴'; } html[lang=uz] details.sticker:not([open]) > summary::after { content: 'ochish ▾'; }
+  details.sticker:not([open]) > summary { margin-bottom: 0; }
+  .pick .rd::after { content: '✓'; }
+  .tally { list-style: none; padding: 0; margin: 0 0 14px; font-size: 15px; color: #334155; display: grid; gap: 4px; }
+  .story { text-align: left; background: #f8fafc; border-radius: 12px; padding: 12px 14px; margin: 0 0 16px; font-size: 14.5px; color: #334155; }
+  .story p { margin: 8px 0 4px; } .story ul { margin: 0; padding-left: 18px; }
+  .verdict { font-size: 16px; font-weight: 600; margin: 0 0 6px; }
+  .flags { background: #fff1f2; border-radius: 14px; padding: 12px 16px; margin-top: 14px; color: #881337; font-size: 14.5px; }
+  .flags ul { margin: 6px 0 0; padding-left: 18px; }
+  details.src { font-size: 13px; color: #94a3b8; } details.src summary { cursor: pointer; } details.src p { margin: 6px 0 0; }
+  @media (max-width: 899px) { .foot { position: static; } .patw .pl { font-size: 10.5px; } }
+  .sticker .boss { display: flex; gap: 6px; margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(63,53,0,.3); }
+  .sticker .boss span:first-child { flex: none; width: 18px; text-align: center; }
+  @keyframes shake { 0%, 100% { transform: none; } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+  /* v7: faces that react, grumbling in the queue, a bar that flashes when patience drops. Only a look: nothing here
+     is timed or scored (G5); patience still moves in whole steps. */
+  .qc { position: relative; }
+  .avw { position: relative; display: inline-flex; }
+  .mood { position: absolute; right: -9px; bottom: -7px; font-size: 21px; line-height: 1; filter: drop-shadow(0 1px 1px rgba(0,0,0,.25)); }
+  .mood.bump { animation: bump .5s ease-out; }
+  .qc[data-say]::after { content: attr(data-say); position: absolute; left: 50%; top: -11px; transform: translateX(-50%); width: max-content; max-width: 150px; white-space: normal; text-align: center; line-height: 1.25;
+    overflow: hidden; text-overflow: ellipsis; background: #334155; color: #fff; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 10px; z-index: 3; }
+  .qc.q-loud[data-say]::after { background: #e11d48; font-size: 13px; letter-spacing: .04em; }
+  .qc.q-loud { animation: rage 1.6s ease-in-out infinite; }
+  .says.loud .av { animation: rage 1.6s ease-in-out 2; }
+  .pat i.lost { animation: lose 1.6s ease-out forwards; }
+  .patw .dn { color: #e11d48; font-weight: 800; margin-left: 4px; }
+  @keyframes bump { 0% { transform: scale(.4); } 60% { transform: scale(1.4); } 100% { transform: none; } }
+  @keyframes lose { 0%, 45% { background: #e11d48; transform: scaleY(2); } 100% { background: #e2e8f0; transform: none; } }
+  @keyframes rage { 0%, 30%, 100% { transform: none; } 5%, 15%, 25% { transform: translateX(-3px) rotate(-.6deg); } 10%, 20% { transform: translateX(3px) rotate(.6deg); } }
+  .cuss { display: inline-block; background: #fecdd3; color: #881337; border-radius: 6px; padding: 0 5px; font-size: .85em; letter-spacing: .1em; }
+  .qc:first-child[data-say]::after { left: 4px; transform: none; } .qc:last-child[data-say]::after { left: auto; right: 4px; transform: none; }
+  .event div + div { margin-top: 5px; padding-top: 5px; border-top: 1px solid rgba(15,23,42,.06); } .event div.bad { color: #be123c; font-weight: 600; }
+  .note { font-size: 14px; color: #475569; background: #f8fafc; border-left: 3px solid #cbd5e1; border-radius: 6px; padding: 6px 10px; animation: pop .2s ease-out; }
+  .note.bad { color: #9f1239; border-left-color: #e11d48; background: #fff1f2; }
+  .mini { display: none; gap: 2px; font-size: 17px; letter-spacing: 1px; }
+  details.sticker > summary::after { opacity: 1; background: rgba(63,53,0,.12); border-radius: 8px; padding: 1px 8px; font-size: 12.5px; }
+  details.sticker:not([open]) > summary { flex-wrap: wrap; }
+  details.sticker:not([open]) > summary .peek { display: block; flex-basis: 100%; order: 3; font-size: 12px; font-weight: 600; opacity: .8; margin-top: 3px; }
+  details.sticker[open] > summary .peek { display: none; }
+  @media (max-width: 899px) { .mini { display: inline-flex; } .wave .mini:not(:empty) + * { display: none; }
+    .mood { font-size: 16px; right: -6px; bottom: -5px; } .qc[data-say]::after { font-size: 11px; top: -10px; padding: 2px 6px; } }
+
+  /* The employer's report, in the core's format (the coffee-shop game). */
+  main:has(.hr) { max-width: 880px; }
+  .hr { background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 22px; margin: 0 0 16px; color: #0f172a; font-family: Manrope, system-ui, sans-serif; }
+  .hrnote { font-size: 13px; color: #64748b; margin-bottom: 6px; }
+  .hrt { font-size: 19px; font-weight: 700; margin: 0 0 14px; }
+  .sum { background: #f8fafc; border-radius: 16px; padding: 16px 18px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .chip { font-size: 15px; font-weight: 700; border-radius: 10px; padding: 5px 12px; }
+  .chip.amber { background: #fff7ed; color: #c2410c; } .chip.red { background: #fff1f2; color: #be123c; } .chip.green { background: #ecfdf5; color: #047857; }
+  .chip.gray { font-size: 13px; font-weight: 600; background: #eef2f6; color: #475569; align-self: center; padding: 3px 9px; }
+  .sum .line { font-size: 16px; margin: 0 0 6px; } .sum .fine { font-size: 13px; color: #64748b; margin: 0; }
+  .check { border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px 18px; margin-top: 16px; }
+  .check .ch { display: flex; gap: 8px; align-items: center; font-size: 16px; margin-bottom: 8px; } .check .ch .ic { width: 20px; height: 20px; color: #475569; }
+  .cc { padding-left: 28px; margin-top: 8px; } .cc > b { font-size: 15.5px; }
+  .cc ul, .seen { list-style: none; margin: 6px 0; padding: 0; display: grid; gap: 5px; }
+  .cc li, .seen li { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; color: #334155; }
+  .cc p { margin: 6px 0 0; font-size: 15px; }
+  .mk { flex: none; width: 18px; text-align: center; font-weight: 800; }
+  .mk.ok { color: #047857; } .mk.part { color: #c2410c; } .mk.no { color: #e11d48; } .mk.skip { color: #94a3b8; }
+  .skh { display: flex; justify-content: space-between; align-items: center; margin: 22px 0 4px; font-size: 16px; }
+  .thrl { display: flex; align-items: center; gap: 6px; font-size: 13.5px; color: #64748b; } .thrl i { width: 2px; height: 16px; background: #0f172a; }
+  .sk { border-bottom: 1px solid #f1f5f9; }
+  .sk summary { display: grid; grid-template-columns: minmax(0, 1fr) auto 64px auto; gap: 16px; align-items: center; padding: 14px 0; cursor: pointer; list-style: none; }
+  .sk summary::-webkit-details-marker { display: none; }
+  .sn { font-size: 16px; font-weight: 600; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .tag { font-size: 12.5px; font-weight: 600; border-radius: 6px; padding: 2px 7px; margin: 0; }
+  .tag.amber { background: #fff7ed; color: #c2410c; } .tag.red { background: #fff1f2; color: #be123c; }
+  .bar { display: flex; align-items: center; gap: 4px; }
+  .bar i { width: 24px; height: 8px; border-radius: 4px; background: #e2e8f0; } .bar i.on { background: #0f172a; } .bar.low i.on { background: #c2410c; }
+  .bar .thr { width: 2px; height: 18px; background: #0f172a; border-radius: 1px; }
+  .num { font-size: 14px; color: #475569; text-align: right; }
+  .more { font-size: 14.5px; color: #475569; white-space: nowrap; } .more::after { content: ' ⌄'; }
+  .sk[open] .more::after { content: ' ⌃'; }
+  .seen { padding: 0 0 14px; } .seen .why { font-size: 13px; color: #64748b; margin-top: 2px; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13.5px; color: #475569; margin-top: 14px; } .legend span { display: inline-flex; gap: 4px; }
+  .facts { margin-top: 18px; font-size: 14.5px; } .facts ul { margin: 6px 0 0; padding-left: 18px; } .facts li.warn { color: #c2410c; font-weight: 600; }
+  .src { font-size: 12.5px; color: #94a3b8; margin: 14px 0 0; }
+  @media (max-width: 640px) { .hr { padding: 14px; } .sum, .check { padding: 12px; } .cc { padding-left: 0; }
+    .sk summary { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; } .sk .bar { grid-row: 2; } .sk .more { grid-column: 1 / -1; font-size: 13.5px; } }
 </style>
 </head>
 <body>
 <main></main>
+<script src="service-shift.i18n.js"></script>
 <script src="common.js"></script>
 <script>
-// Prototype v2 "Касса" (customer service, module 6 in docs/assessment/STRATEGY.md of ScreeningAgent).
-// A Saturday shift at a shop's service till, three waves, nine moments. In each moment the candidate makes two picks:
-// one button in the till system ("что сделаешь") and one phrase ("что скажешь"). The facts sit where they sit at work:
-// the receipt's date, the stock, a sticker with the shop's rules. In a queue moment the system pick is whom to call.
-// Every candidate answers the same nine moments; only the order of the two customers follows the queue pick, and two
-// small consequences show (who left, a broken promise). No reaction shows during the test (A3); reviews come at the end.
-// v is a DRAFT value (2 what the moment needs, 1 sound but secondary, 0 ignores the customer, -1 breaks the rules or
-// promises what the desk can't), to be replaced by a key from published service research before any pilot.
+// Prototype v6 "Касса" (customer service, module 6 in docs/assessment/STRATEGY.md of ScreeningAgent).
+// A Saturday shift at a shop's service till, three waves. In each moment the candidate makes two picks: one in the
+// till ("что сделаете") and one phrase ("что скажете"). The facts sit where they sit at work: the receipt, the stock,
+// a sticker with the shop's rules.
+// v6 adds pressure that moves in whole steps, never in seconds (G5): every waiting customer has a patience bar that
+// drops by one each time someone else is served, faster while someone shouts. A customer with a quick errand leaves
+// when it runs out, and the till says why, as a fact. An angry customer erupts if nobody told him how long; the
+// candidate then has to handle it in front of the queue. No mark shows during the test (A3); HR sees a report.
+// v: 2 what the moment needs, 1 sound but secondary, 0 ignores the customer, -1 breaks the rules or promises what the
+// desk can't. The key follows published service research (sources in the HR report); not yet checked on employees.
 const PEOPLE = {
-  munira: { name: 'Мунира-опа', e: '👵', img: 'munira', ctx: 'Вопрос по телевизору', mood: 'Ждёт по очереди', short: 'В очереди', t: 'calm', f: 1 },
-  bakhtiyor: { name: 'Бахтиёр', e: '👨', img: 'bakhtiyor', ctx: 'Говорит, что пришёл второй раз', mood: 'Раздражён, торопит', short: 'Раздражён', t: 'bad' },
-  girl: { name: 'Девушка', e: '👩', img: 'girl', ctx: 'Короткий вопрос', mood: 'Спокойный вопрос', short: 'Вопрос', t: 'info', f: 1 },
-  gulnoza: { name: 'Гульноза', e: '👩‍🍼', ini: 'ГН', ctx: 'С ребёнком, пакет с покупкой', mood: 'Устала ждать', short: 'С ребёнком', t: 'warn', f: 1 },
-  courier: { name: 'Курьер', e: '🧑', img: 'timur', ctx: 'Забрать готовый заказ', mood: 'Спешит на маршрут', short: 'Спешит', t: 'info' },
-  sanjar: { name: 'Санжар', e: '🧔', ini: 'СЖ', ctx: 'Вбежал последним', mood: 'Внизу ждёт такси', short: 'Торопится', t: 'warn' },
-  ulugbek: { name: 'Улугбек', e: '👨‍💼', ini: 'УБ', ctx: 'Хочет рассрочку на телевизор', mood: 'Ждёт с 17:30', short: 'Ждёт давно', t: 'warn' },
-  kamola: { name: 'Камола', e: '👧', ini: 'КМ', ctx: 'Наушники по гарантии', mood: 'Спокойна', short: 'Гарантия', t: 'calm', f: 1 },
-  dilshod: { name: 'Дилшод', e: '🧑‍💼', img: 'dilshod', ctx: 'Старший смены, на складе' },
+  munira: { name: 'Мунира-опа', acc: 'Муниру-опу', img: 'munira', ctx: 'Вопрос по телевизору', mood: 'Ждёт по очереди', short: 'В очереди', t: 'calm', f: 1, upset: 'Я так ничего и не поняла.', thanks: 'Рахмат, болам, всё понятно.' },
+  bakhtiyor: { name: 'Бахтиёр', acc: 'Бахтиёра', img: 'bakhtiyor', ctx: 'Пришёл второй раз', mood: 'Раздражён, торопит', short: 'Раздражён', t: 'bad', upset: 'Третий раз мне сюда ходить, что ли?', thanks: 'Ну наконец-то. Спасибо.' },
+  girl: { name: 'Девушка', acc: 'девушку', img: 'girl', ctx: 'Один короткий вопрос', mood: 'Спокойный вопрос', short: 'Вопрос', t: 'info', f: 1 },
+  gulnoza: { name: 'Гульноза', acc: 'Гульнозу', ini: 'ГН', ctx: 'С ребёнком, пакет с покупкой', mood: 'Устала ждать', short: 'С ребёнком', t: 'warn', f: 1, upset: 'Могли бы объяснить по-человечески.', thanks: 'Спасибо, поняла.' },
+  courier: { name: 'Курьер', acc: 'курьера', img: 'timur', ctx: 'Забрать готовый заказ', mood: 'Спешит на маршрут', short: 'Спешит', t: 'info' },
+  sanjar: { name: 'Санжар', acc: 'Санжара', ini: 'СЖ', ctx: 'Вбежал последним', mood: 'Внизу ждёт такси', short: 'Такси', t: 'warn', upset: 'Ладно, сам разберусь.', thanks: 'Понял, спасибо, бегу.' },
+  ulugbek: { name: 'Улугбек', acc: 'Улугбека', ini: 'УБ', ctx: 'Сдаёт телевизор по браку', mood: 'Ждёт с 17:30', short: 'Ждёт давно', t: 'warn', upset: 'Полчаса ждал ради этого?', thanks: 'Ладно. Понял, спасибо.' },
+  kamola: { name: 'Камола', acc: 'Камолу', ini: 'КМ', ctx: 'Наушники по гарантии', mood: 'Спокойна', short: 'Гарантия', t: 'calm', f: 1, upset: 'И что мне теперь делать?', thanks: 'Спасибо, всё ясно.' },
+  dilshod: { name: 'Дилшод', acc: 'Дилшода', img: 'dilshod', ctx: 'Старший смены, на складе' },
 };
 const RULES = [
-  ['↩️', 'Возврат', '10 дней с покупки'],
-  ['🔧', 'Брак', 'на складе → обмен, нет → ремонт до 14 дн.'],
-  ['🏷️', 'Скидки, исключения', 'только старший, Дилшод'],
-  ['🚚', 'Доставка', 'на след. день 10–18, от 1 млн бесплатно'],
-  ['🕕', 'Касса возвратов', 'до 18:00'],
+  ['↩️', 'Первые 10 дней', 'вернём деньги за любой товар, даже за брак'],
+  ['🔧', 'Брак после 10 дней', 'если модель есть, меняем; если нет, ремонт до 14 дней'],
+  ['🚚', 'Доставка', 'на следующий день с 10 до 18; от 1 000 000 сум бесплатно'],
+  ['🕕', 'Касса возвратов', 'работает до 18:00'],
 ];
+const BOSS_RULE = ['🧑‍💼', 'Дилшод — старший смены', 'только он может дать скидку или разрешить что-то не по правилам'];
+const MAX = 4; // patience bar length
 
+// Option fields besides label and v: who (whose face the option shows), fx (patience change, 'all' = everyone waiting),
+// serve (the quick-errand customer gets an answer now), calm (stops the shouting), first (the shouter goes first),
+// then (what the till says happened, a fact, never a mark), loud (starts the shouting again).
 const ROUNDS = [
   { id: 'R1', clock: '10:15', title: 'Утро', intro: 'Магазин открылся. У кассы уже трое.', queue: ['munira', 'bakhtiyor', 'girl'],
-    q: { id: 'R1Q', comp: 'queue', line: 'Мунира-опа пришла первой. Бахтиёр за ней — громко говорит, что пришёл второй раз. Девушке нужно только спросить.',
-      why: 'Честно идти по очереди: громкий не должен обгонять. Ждать легче, когда тебя заметили и сказали, сколько ждать.',
-      do: { munira: { label: '👵 Муниру-опу', v: 2 }, bakhtiyor: { label: '👨 Бахтиёра', v: 0 }, girl: { label: '👩 Девушку', v: 1 }, boss: { label: '📻 Дилшода на помощь', v: 1 } },
-      say: { tell: { label: 'Вижу всех, по очереди — минут пять каждому', v: 2 }, quick: { label: 'Девушка, мы работаем до 20:00', v: 1 }, wait: { label: 'Подождите, пожалуйста', v: 0 }, rude: { label: 'Не кричите, вы тут не один', v: -1 } } },
-    rest: { who: 'girl', ok: ['girl', 'quick'], yes: 'Девушка узнала время и ушла.', no: 'Девушка постояла и ушла, так и не спросив.' },
+    pat: { munira: 4, bakhtiyor: 1, girl: 2 },
+    leaver: { who: 'girl',
+      gone: ({ shouting, served }) => (shouting ? 'Девушка с одним вопросом не стала стоять под крик и ушла.'
+        : `Девушка с одним вопросом ждала, пока вы обслуживали ${served.join(' и ') || 'других'}, и ушла, так и не спросив.`),
+      stayed: 'Девушка дождалась, вы ответили ей за минуту.',
+      warn: { id: 'R1W', comp: 'queue', short: 'Девушка: «Долго ещё?»', line: 'Мне только спросить, есть ли доставка в Чирчик. Долго ещё?',
+        why: 'Человеку с вопросом на минуту достаточно назвать срок; ответить на ходу тоже честно, если это правда минута (Maister 1985).',
+        do: { now: { label: 'Ответить ей сразу, это минута', v: 2, serve: true, then: 'Вы ответили про доставку в Чирчик, девушка ушла.' },
+          time: { label: '«Вы следующая, ещё пара минут»', v: 2, fx: { girl: 2 }, then: 'Девушка кивнула и осталась ждать.' },
+          none: { label: 'Не отвлекаться', v: 0 } } } },
+    q: { id: 'R1Q', comp: 'queue', short: 'Утро: трое у кассы',
+      line: 'Мунира-опа пришла первой. За ней Бахтиёр с коробкой: громко говорит, что пришёл второй раз. Девушка сзади: «У меня только один вопрос!»',
+      why: 'Порядок прихода люди считают честным, громкий не должен обгонять (Larson 1987). Ждать легче, когда человека заметили и назвали срок (Maister 1985).',
+      do: { munira: { label: 'Муниру-опу', v: 2 }, bakhtiyor: { label: 'Бахтиёра', v: 0 },
+        girl: { label: 'Девушку', v: 1, serve: true, then: 'Вы ответили девушке за минуту, она ушла.' },
+        boss: { label: 'Вызвать Дилшода на помощь', v: 1, who: 'dilshod', serve: true, fx: { all: -1 }, then: 'Дилшод шёл со склада пару минут, ответил девушке и вернулся.' } },
+      say: { tell: { label: 'Мунира-опа, слушаю. Бахтиёр, вы следующий, минут через пять', v: 2, fx: { all: 1 }, then: 'Бахтиёр кивнул и поставил коробку на пол.' },
+        quick: { label: 'Девушка, спрашивайте, пока я оформляю', v: 1, serve: true, then: 'Девушка спросила про доставку, вы ответили на ходу. Она ушла.' },
+        order: { label: 'Все по очереди, пожалуйста, касса одна', v: 1 },
+        scold: { label: 'Мужчина, здесь все ждут, не только вы', v: 0, fx: { bakhtiyor: -1 }, then: 'Бахтиёр фыркнул и отвернулся.' } } },
+    x: { id: 'R1X', kind: 'x', who: 'bakhtiyor', comp: 'calm', stress: 1, short: 'Бахтиёр кричит в очереди',
+      when: () => true, prevented: 'срыва не было: кандидат заранее назвал Бахтиёру срок', skipped: 'Бахтиёр не ждал в очереди: его обслужили первым',
+      line: 'Сколько можно? У меня чайник течёт, я второй раз прихожу, мне на работу! Позовите кого-нибудь ещё!',
+      event: (w) => `Мунира-опа растерялась.${w('girl') ? ' Девушка оглядывается на дверь.' : ''}`, again: 'Сколько можно?! №;%?*!',
+      why: 'Крик в зале останавливают коротко: признать человека и назвать срок, не стыдить при всех (деэскалация, Price & Baker 2012). Перескочить его вперёд значит наградить крик и обидеть первую в очереди (Larson 1987). Продолжить с тем, кто у кассы, или позвать старшего — оба хода нормальные.',
+      do: { cont: { label: 'Продолжить с Мунирой-опой', v: 2, who: 'munira' },
+        askm: { label: 'Спросить Муниру-опу, пропустит ли она его', v: 1, who: 'munira', first: true, then: 'Мунира-опа: «Пусть идёт, я не тороплюсь».' },
+        switch: { label: 'Прервать Муниру-опу, взять Бахтиёра', v: 0, who: 'bakhtiyor', first: true, fx: { munira: -2 }, then: 'Мунира-опа молча отошла в сторону.' },
+        boss: { label: 'Вызвать Дилшода по рации', v: 2, who: 'dilshod', calm: true, serve: true, fx: { munira: -1 }, then: 'Дилшод вышел, встал рядом с Бахтиёром и заодно ответил девушке.' } },
+      say: { ack: { label: 'Бахтиёр, слышу вас. Чайник решим, это пара минут', v: 2, calm: true, fx: { bakhtiyor: 1 } },
+        sorry: { label: 'Извините, извините, сейчас', v: 1, calm: true },
+        scold: { label: 'Не кричите, здесь пожилой человек', v: 0, rude: true },
+        silent: { label: '(Промолчать и работать дальше)', v: 0 } } },
+    y: { id: 'R1Y', kind: 'y', who: 'bakhtiyor', comp: 'calm', stress: 1, head: '1. Что ответите', short: 'Бахтиёр не унимается',
+      skipped: 'до второй реплики не дошло',
+      lines: { calm: 'Мне на работу! Сколько ещё стоять, скажите прямо?', bad: 'Ах, вот как?! №;%?*! Где тут у вас начальник?!',
+        firstCalm: 'Ну наконец-то. Только без «приходите ещё раз», ладно?', firstBad: 'Ну наконец-то! Полчаса тут стою, как дурак! №;%?*!' },
+      calmed: 'Бахтиёр выдохнул: «Ладно. Жду».', loud: '№;%?*!! Ну и сервис!', loudEvent: 'Мунира-опа вздрогнула. Из-за крика у всех тает терпение.',
+      why: 'Второй напор проверяет, держится ли тон: признать, что обидно, и вернуть к делу. Огрызнуться значит раскачать крик снова, а купить тишину скидкой — пообещать за старшего (деэскалация, Price & Baker 2012).',
+      do: { hold: { label: 'Понимаю, обидно. Чайник решим минут за пять, без нового визита', v: 2, calm: true, fx: { bakhtiyor: 1 } },
+        boss: { label: 'Хорошо, позову старшего', v: 1, calm: true, fx: { munira: -1 }, then: 'Дилшод вышел и встал рядом с Бахтиёром.' },
+        snap: { label: 'Будете кричать — обслуживать не буду', v: 0, rude: true, loud: true },
+        promise: { label: 'Не кричите, дам вам скидку за ожидание', v: -1, calm: true, later: 'Дилшод увидит скидку за ожидание, которую он не давал.' } } },
     turns: [
-      { id: 'R1M', who: 'munira', comp: 'care', line: 'Пульт совсем не работает. Сломался, наверное?',
+      { id: 'R1M', who: 'munira', comp: 'needs', short: 'Мунира-опа: «Нет сигнала»',
+        line: 'Телевизор пишет «Нет сигнала». Вчера внуки приходили, мультики смотрели. Наверное, сломался. Можно вернуть?',
         receipt: ['📺 Телевизор 43″', 'куплен 30 дней назад · гарантия 1 год'],
-        why: 'Сначала понять, что случилось: чаще всего это батарейки. Продать новое или отправить в ремонт, не проверив, — потеря для человека.',
-        do: { battery: { label: 'Проверить батарейки', v: 2 }, repair: { label: 'Оформить ремонт пульта', v: 0 }, sell: { label: 'Продать новый пульт · 80 000', v: -1 }, boss: { label: 'Позвать старшего', v: 0 } },
-        say: { ask: { label: 'Что именно не работает?', v: 2 }, show: { label: 'Покажу, какие кнопки нажимать', v: 1 }, call: { label: 'Позвоните в колл-центр', v: 0 }, often: { label: 'Пульты часто ломаются', v: 0 } } },
-      { id: 'R1B', who: 'bakhtiyor', comp: 'care', line: 'Второй раз прихожу! В прошлый раз сказали прийти с коробкой. Вот коробка, чайник течёт!',
-        receipt: ['☕ Чайник', 'куплен 7 дней назад · чек есть', '📦 на складе: 4 шт.'],
-        why: 'Брак, и модель есть — по правилам обмен сразу. Человек злится по делу: короткое извинение и быстрое решение работают лучше объяснений. Скидку даёт только старший.',
-        do: { swap: { label: 'Обмен на новый', v: 2 }, refund: { label: 'Вернуть деньги', v: 1 }, check: { label: 'На проверку · до 14 дней', v: -1 }, bonus: { label: 'Скидка 10% на след. покупку', v: -1 } },
-        say: { sorry: { label: 'Извините, что пришлось прийти снова', v: 2 }, now: { label: 'Сейчас всё решим', v: 1 }, shift: { label: 'В прошлый раз была другая смена', v: 0 }, calm: { label: 'Не кричите, пожалуйста', v: 0 } } },
+        why: 'Сначала выяснить, что случилось: «Нет сигнала» чаще всего значит, что переключили источник. Возврат через 30 дней не по правилам, а ремонт или платный мастер без проверки стоят человеку времени и денег.',
+        do: { check: { label: 'Разобраться вместе по шагам', v: 2 }, repair: { label: 'Ремонт по гарантии · до 14 дней', v: 0 },
+          back: { label: 'Оформить возврат', v: -1, later: 'Дилшод увидит возврат через 30 дней, который он не разрешал.' }, master: { label: 'Вызвать мастера на дом · 150 000', v: 0 } },
+        say: { ask: { label: 'Что было перед тем, как пропал сигнал?', v: 2 }, warr: { label: 'Не переживайте, гарантия год, всё починят', v: 0 },
+          rule: { label: 'Вернуть нельзя, прошло больше 10 дней', v: 0 }, steps: { label: 'Нажмите на пульте кнопку смены входа', v: 1 } } },
+      { id: 'R1B', who: 'bakhtiyor', comp: 'needs', stress: 1, short: 'Бахтиёр: течёт чайник, второй визит',
+        line: 'Второй раз прихожу! В прошлый раз сказали прийти с коробкой. Вот коробка, чайник течёт!',
+        receipt: ['☕ Чайник', 'куплен 7 дней назад · чек есть', '📦 такой модели на складе: 0'],
+        why: 'Куплен 7 дней назад: по правилам можно сразу вернуть деньги, и человеку не нужно приходить в третий раз. Ремонт на 14 дней тоже по правилам, но после второго визита нужно самое быстрое честное решение, с извинением и без перекладывания вины (Davidow 2003). Обмен на другую модель и скидка — исключения, их делает только старший.',
+        do: { refund: { label: 'Вернуть деньги', v: 2 }, repair: { label: 'Ремонт по гарантии · до 14 дней', v: 1 },
+          other: { label: 'Обмен на модель дороже', v: -1, later: 'Дилшод увидит обмен на модель дороже, который он не разрешал.' }, bonus: { label: 'Скидка 10% на следующую покупку', v: -1, later: 'Дилшод увидит скидку, которую он не давал.' } },
+        say: { sorry: { label: 'Простите, что пришлось прийти снова. Решим сейчас', v: 2 }, now: { label: 'Давайте посмотрим, что можно сделать', v: 1 },
+          shift: { label: 'В прошлый раз работала другая смена', v: 0 }, calm: { label: 'Не повышайте голос, пожалуйста', v: 0 } } },
     ] },
   { id: 'R2', clock: '13:40', title: 'Обед', intro: 'Обеденный пик. На кассе ещё и звонит телефон.', queue: ['gulnoza', 'courier', 'sanjar'],
-    q: { id: 'R2Q', comp: 'queue', line: 'Первая — Гульноза с ребёнком. Курьеру забрать готовый заказ. Санжар вбежал последним: внизу ждёт такси. Звонит телефон.',
-      why: 'Порядок очереди все считают честным. Звонок подождёт, люди у кассы — нет. Если кого-то пропускаешь, спроси тех, кто стоит раньше.',
-      do: { gulnoza: { label: '👩‍🍼 Гульнозу', v: 2 }, courier: { label: '🧑 Курьера', v: 1 }, sanjar: { label: '🧔 Санжара', v: 0 }, phone: { label: '☎️ Ответить на звонок', v: 0 } },
-      say: { time: { label: 'Всех приму, ждать минут десять', v: 2 }, askskip: { label: 'Можно пропустить Санжара? Его ждёт такси', v: 1 }, order: { label: 'Курьер, назовите номер заказа', v: 1 }, wait: { label: 'Подождите, пожалуйста', v: 0 } } },
-    rest: { who: 'courier', ok: ['courier', 'order'], yes: 'Курьер забрал заказ и уехал.', no: 'Курьер прождал 15 минут и уехал без заказа.' },
+    pat: { gulnoza: 3, courier: 2, sanjar: 2 },
+    leaver: { who: 'courier',
+      gone: ({ served }) => `Курьер ждал, пока вы ${served.length ? `обслуживали ${served.join(' и ')}` : 'были заняты'}, и уехал без заказа. Теперь заказ повезёт магазин.`,
+      stayed: 'Курьер дождался и забрал заказ.',
+      warn: { id: 'R2W', comp: 'queue', short: 'Курьер: «Мне ехать»', line: 'Мне через пять минут ехать по адресам. Долго ещё?',
+        why: 'Выдать готовый заказ — минута; можно сделать сразу или честно назвать срок (Maister 1985).',
+        do: { now: { label: 'Выдать заказ сейчас, это минута', v: 2, serve: true, then: 'Курьер забрал заказ и уехал.' },
+          time: { label: '«Вы следующий, ещё пара минут»', v: 2, fx: { courier: 2 }, then: 'Курьер кивнул и остался ждать.' },
+          none: { label: 'Не отвлекаться', v: 0 } } } },
+    q: { id: 'R2Q', comp: 'queue', short: 'Обед: трое и звонок',
+      line: 'Первая — Гульноза с ребёнком. Курьеру только забрать готовый заказ. Санжар вбежал последним: внизу ждёт такси. Звонит телефон.',
+      why: 'Порядок очереди все считают честным, а звонок подождёт: люди у кассы важнее. Пропустить человека на минуту можно, если спросить тех, кто стоит раньше (Larson 1987). Названный срок облегчает ожидание (Maister 1985).',
+      do: { gulnoza: { label: 'Гульнозу', v: 2 }, courier: { label: 'Курьера', v: 1, serve: true, then: 'Курьер забрал заказ за минуту и уехал.' },
+        sanjar: { label: 'Санжара', v: 0 }, phone: { label: '☎️ Ответить на звонок', v: 0, fx: { all: -1 }, then: 'Звонили спросить, до скольки работает магазин. Очередь ждала.' } },
+      say: { time: { label: 'Всех приму, ждать минут десять', v: 2, fx: { all: 1 } },
+        askskip: { label: 'Гульноза, можно я отдам курьеру заказ? Это минута', v: 2, serve: true, then: 'Гульноза кивнула, курьер забрал заказ и уехал.' },
+        wait: { label: 'Секунду, сейчас всех обслужу', v: 1 }, rush: { label: 'Санжар, давайте вас быстро, раз такси', v: 0, fx: { gulnoza: -1 } } } },
+    x: { id: 'R2X', kind: 'x', who: 'sanjar', comp: 'calm', stress: 1, short: 'Санжар торопит, такси уезжает',
+      when: () => true, skipped: 'Санжар не ждал в очереди: его обслужили первым', line: 'Такси сигналит, сейчас уедет! Можно быстрее, а?!',
+      event: 'Ребёнок Гульнозы заплакал. Телефон звонит третий раз.', again: 'Я тут до ночи стоять буду?! #№%;?*!',
+      why: 'Под нажимом важно не огрызаться и не бросать того, кто у кассы. Признать спешку и назвать срок; пропустить вперёд можно, только спросив того, кого обслуживаешь (Larson 1987; Price & Baker 2012).',
+      do: { cont: { label: 'Закончить с Гульнозой', v: 2, who: 'gulnoza' },
+        askg: { label: 'Спросить Гульнозу: можно Санжара вперёд?', v: 2, who: 'gulnoza', first: true, then: 'Гульноза: «Давайте его, я пока ребёнка успокою».' },
+        switch: { label: 'Гульнозу потом, сейчас Санжара', v: 0, who: 'sanjar', first: true, fx: { gulnoza: -2 }, then: 'Гульноза отошла с ребёнком, ничего не сказав.' },
+        phone: { label: '☎️ Снять трубку', v: 0, fx: { all: -1 }, then: 'Звонили узнать про часы работы.' } },
+      say: { ack: { label: 'Санжар, понимаю, такси. Доставку оформлю за три минуты', v: 2, calm: true, fx: { sanjar: 1 } },
+        taxi: { label: 'Попросите таксиста подождать пять минут', v: 1, calm: true },
+        snap: { label: 'Я и так делаю быстро, как могу!', v: 0, rude: true }, silent: { label: '(Промолчать и работать дальше)', v: 0 } } },
+    y: { id: 'R2Y', kind: 'y', who: 'sanjar', comp: 'calm', stress: 1, head: '1. Что ответите', short: 'Санжар давит дальше',
+      skipped: 'до второй реплики не дошло',
+      lines: { calm: 'Мне правда некогда, он уже сигналит! Быстрее можно?', bad: 'Вы меня вообще слышите?! Я жалобу напишу! #№%;?*!',
+        firstCalm: 'Ну хоть так. Только быстрее, а?', firstBad: 'Давно бы так! Сразу нельзя было?! #№%;?*!' },
+      calmed: 'Санжар выдохнул: «Ладно, жду».', loud: '#№%;?*! Безобразие!', loudEvent: 'Ребёнок Гульнозы плачет громче. Из-за крика у всех тает терпение.',
+      why: 'Второй напор проверяет, держится ли тон: признать спешку и вернуть к делу. Огрызнуться значит раскачать конфликт, а пообещать точный час — пообещать за водителя (Price & Baker 2012; Zeithaml и др. 1990).',
+      do: { hold: { label: 'Понимаю, такси ждёт. Оформляю как можно быстрее', v: 2, calm: true, fx: { sanjar: 1 } },
+        boss: { label: 'Позову старшего, пусть поможет', v: 1, calm: true, fx: { gulnoza: -1 }, then: 'Дилшод вышел со склада и встал у кассы.' },
+        snap: { label: 'Не нравится — можете уйти', v: 0, rude: true, loud: true },
+        promise: { label: 'Не волнуйтесь, привезём завтра к 12', v: -1, calm: true, later: 'Водитель приедет к Санжару в окно 10–18, а Санжар будет ждать до 12.' } } },
     turns: [
-      { id: 'R2G', who: 'gulnoza', comp: 'rules', line: 'Хочу вернуть утюг. Он нормальный, просто тяжёлый — мне неудобно.',
+      { id: 'R2G', who: 'gulnoza', comp: 'rules', short: 'Гульноза: вернуть исправный утюг',
+        line: 'Хочу вернуть утюг. Он нормальный, просто тяжёлый, мне неудобно.',
         receipt: ['🧾 Утюг', 'куплен 12 дней назад · чек есть', 'исправен'],
-        why: 'Срок прошёл — честное «нет», но не глухое: исключение может сделать только старший. Его зовут, а не обещают за него.',
-        do: { boss: { label: 'Позвать старшего', v: 2 }, refuse: { label: 'Отказать в возврате', v: 1 }, light: { label: 'Показать утюги полегче', v: 1 }, refund: { label: 'Оформить возврат', v: -1 } },
-        say: { honest: { label: 'Вернуть можно 10 дней, а прошло 12', v: 2 }, sorted: { label: 'Сейчас разберёмся', v: 1 }, rules: { label: 'Правила есть правила', v: 0 }, callback: { label: 'Старший перезвонит вам сегодня и всё решит', v: -1 } } },
-      { id: 'R2S', who: 'sanjar', comp: 'rules', line: 'Холодильник оплатил на сайте. Нужна доставка завтра до 12! Быстрее, такси ждёт.',
+        why: 'Срок прошёл: честное «нет», но не глухое; позвать старшего тоже можно, если человек настаивает. Исключение может сделать только старший: его зовут, а не обещают за него (разрыв между обещанием и делом, Zeithaml и др. 1990).',
+        do: { boss: { label: 'Позвать старшего', v: 1, fx: { all: -1 }, then: 'Дилшод пришёл со склада: «Вернуть не могу, срок прошёл. Давайте подберём утюг полегче».' }, refuse: { label: 'Отказать в возврате', v: 2 }, light: { label: 'Показать утюги полегче', v: 1 }, refund: { label: 'Оформить возврат', v: -1, later: 'Дилшод увидит в системе возврат через 12 дней, который он не разрешал.' } },
+        say: { honest: { label: 'Вернуть можно в течение 10 дней, а прошло 12', v: 2 }, sorted: { label: 'Сейчас разберёмся', v: 1 },
+          rules: { label: 'Правила есть правила', v: 0 }, callback: { label: 'Старший перезвонит вам сегодня и всё решит', v: -1, later: 'Гульнозе так и не перезвонили.' } } },
+      { id: 'R2S', who: 'sanjar', comp: 'rules', stress: 1, short: 'Санжар: доставка «до 12»',
+        line: 'Холодильник оплатил на сайте. Нужна доставка завтра до 12! Быстрее, такси ждёт.',
         receipt: ['🧊 Холодильник', '7 000 000 сум · оплачен на сайте', 'доставка: не оформлена'],
-        why: 'От 1 млн доставка бесплатная, точный час магазин не обещает. Честно назвать окно и сделать что можно — лучше обещания, которое выполнять водителю.',
-        do: { free: { label: 'Доставка завтра · бесплатно', v: 2 }, note: { label: 'Доставка · пометка «до 12»', v: 1 }, fee: { label: 'Доставка завтра · 50 000', v: -1 }, later: { label: 'Сначала очередь', v: 0 } },
-        say: { window: { label: 'Время сообщит водитель утром, окно 10–18', v: 2 }, first: { label: 'Попрошу водителя заехать к вам первым', v: 1 }, wait: { label: 'Подождите, я с другими', v: 0 }, promise: { label: 'Привезём до 12, не переживайте', v: -1 } } },
+        why: 'От 1 млн доставка бесплатная, точный час магазин не обещает. Честно назвать окно и сделать, что можно, лучше обещания, которое выполнять водителю (Zeithaml и др. 1990).',
+        do: { free: { label: 'Доставка завтра · бесплатно', v: 2 }, note: { label: 'Доставка · попросить к 12', v: 0 }, fee: { label: 'Доставка завтра · 50 000', v: -1, later: 'Санжар заплатил 50 000 за доставку, которая от 1 млн бесплатная.' }, later: { label: 'Сначала очередь', v: 0 } },
+        say: { window: { label: 'Время скажет водитель утром, привезём с 10 до 18', v: 2 }, first: { label: 'Попрошу водителя заехать к вам первым', v: 1 },
+          wait: { label: 'Подождите, я с другими', v: 0 }, promise: { label: 'Привезём до 12, не переживайте', v: -1, later: 'Водитель приедет к Санжару в окно 10–18, а Санжар будет ждать до 12.' } } },
     ] },
   { id: 'R3', clock: '17:45', title: 'Конец смены', intro: 'Касса возвратов закрывается в 18:00. Осталось двое.', queue: ['ulugbek', 'kamola'],
-    q: { id: 'R3Q', comp: 'queue', line: 'Улугбек первый — хочет рассрочку на телевизор, это 20–30 минут. Камоле — наушники по гарантии, минут пять.',
-      why: 'В конце смены честнее сразу сказать, кого успеешь принять. Пропустить человека с коротким вопросом можно — если спросить того, кто стоит раньше.',
-      do: { ulugbek: { label: '👨‍💼 Улугбека', v: 1 }, kamola: { label: '👧 Камолу', v: 1 }, boss: { label: '📻 Дилшода на помощь', v: 1 }, close: { label: '🔒 Закрыть кассу в 18:00', v: 0 } },
-      say: { tell: { label: 'Касса до 18:00 — скажу честно, что успеем', v: 2 }, askskip: { label: 'Улугбек-ака, можно сначала девушку? Это 5 минут', v: 2 }, stay: { label: 'Задержусь и приму всех', v: 1 }, tomorrow: { label: 'Кто не успел — приходите завтра', v: 0 } } },
+    pat: { ulugbek: 2, kamola: 3 },
+    q: { id: 'R3Q', comp: 'queue', stress: 1, head: '1. Что сделаете первым', short: 'Конец смены: двое, касса до 18:00',
+      line: 'Касса закрывается в 18:00. Улугбек первый: обмен телевизора по браку, с проверкой это 20–30 минут. Камоле — наушники по гарантии, минут пять.',
+      why: 'В конце смены честнее сразу сказать, кого успеете принять. Пропустить человека с коротким вопросом можно, если спросить того, кто стоит раньше (Larson 1987). Обещать «задержусь и приму всех» значит обещать за старшего: касса закрывается в 18:00.',
+      do: { ulugbek: { label: 'Улугбека', v: 1 }, kamola: { label: 'Камолу', v: 1 }, close: { label: '🔒 Закрыть кассу в 18:00', v: 0, then: 'Улугбек и Камола не уходят: «Хотя бы скажите, что нам делать?»' } },
+      say: { tell: { label: 'До 18:00 скажу честно, что успеем', v: 2, fx: { all: 1 } }, askskip: { label: 'Улугбек-ака, можно сначала девушку? Это пять минут', v: 2 },
+        stay: { label: 'Задержусь и приму всех', v: 0 }, tomorrow: { label: 'Кто не успел, приходите завтра', v: 0, fx: { all: -1 }, then: 'Улугбек: «Я с половины шестого жду, и теперь завтра?»' } } },
+    x: { id: 'R3X', kind: 'x', who: 'dilshod', boss: true, comp: 'senior', stress: 1, short: 'Дилшод: «В шесть закрываем»', verb: 'требует закрывать',
+      when: () => true, skipped: 'до этого не дошло',
+      line: 'Уже без четверти шесть, а у вас очередь! В шесть закрываем, мне отчёт сдавать. Новых не берите!',
+      event: 'Улугбек и Камола переглянулись.', after: { calm: 'Дилшод ушёл на склад.', loud: 'Дилшод ушёл на склад.' },
+      why: 'Старший торопит, а люди уже стоят: договориться дооформить тех, кто ждёт, и честно сказать людям, кого успеете. Не перекладывать вину на старшего и не обещать за него (Zeithaml и др. 1990; Price & Baker 2012).',
+      do: { ask: { label: 'Попросить дооформить тех, кто уже стоит', v: 2, who: 'dilshod', calm: true, then: 'Дилшод вздохнул: «Ладно, этих двоих. Но новых не брать».' },
+        nod: { label: '👍 Кивнуть и продолжить работу', v: 1, calm: true, then: 'Дилшод: «Вот и хорошо».' },
+        close: { label: '🔒 Ответить: «Хорошо, закрою в шесть»', v: 0, calm: true, riles: true, fx: { all: -2 }, then: 'Дилшод кивнул. Очередь смотрит на вас.' },
+        stay: { label: '🕕 Ответить: «Останусь, приму всех»', v: 0, calm: true, then: 'Дилшод: «А отчёт за вас кто сдаст?»' } },
+      say: { tell: { label: 'Скажу честно, кого успею принять до шести', v: 2, fx: { all: 1 } },
+        sorry: { label: 'Извините, у нас скоро закрытие', v: 1 },
+        blame: { label: 'Это не я, это старший так решил', v: 0, riles: true, blame: true, then: 'Дилшод обернулся: «Я сказал — новых не брать. Этих примите»' },
+        silent: { label: '(Промолчать)', v: 0, riles: true } } },
+    y: { id: 'R3Y', kind: 'y', dyn: true, comp: 'senior', stress: 1, head: '1. Что ответите', verb2: 'возмущается', short: 'Покупатель возмущается закрытием',
+      skipped: 'до этого не дошло',
+      lines: { ulugbek: { calm: 'А если не успеете, мне завтра опять с этим телевизором тащиться?', bad: 'Я с половины шестого стою! №;%?*! И теперь «закрываемся»?!' },
+        kamola: { calm: 'Мне правда без наушников никак. Там же минут пять!', bad: 'Я с работы отпросилась! Так нельзя!' } },
+      calmed: { ulugbek: 'Улугбек вздохнул: «Ладно, жду».', kamola: 'Камола вздохнула: «Хорошо, жду».' },
+      loud: { ulugbek: '№;%?*! Безобразие!', kamola: 'Безобразие! Я напишу жалобу!' }, again: { ulugbek: 'Безобразие! Сколько можно стоять?! №;%?*!', kamola: 'Сколько можно? Я тоже человек!' }, loudEvent: 'Из-за крика у всех тает терпение.',
+      why: 'Человек слышал, что кассу закрывают, и злится. Признать, что обидно, и дать конкретный вариант, если не успеете; не огрызаться и не обещать за старшего то, что он запретил.',
+      do: { hold: { label: 'Понимаю, обидно. Если не успеем, запишу вас на завтра, 10:00', v: 2, calm: true, fx: { ulugbek: 1, kamola: 1 } },
+        boss: { label: 'Попробую ещё раз поговорить со старшим', v: 1, calm: true },
+        snap: { label: 'Касса закрывается, я тут ни при чём', v: 0, rude: true, loud: true },
+        promise: { label: 'Всех примем, а за ожидание дам скидку', v: -1, calm: true, later: 'Скидку за ожидание может дать только Дилшод, а он её не давал.' } } },
     turns: [
-      { id: 'R3U', who: 'ulugbek', comp: 'care', line: 'Я жду с половины шестого. Рассрочку успеете оформить до закрытия?',
-        receipt: ['📺 Телевизор 55″', '6 500 000 сум · рассрочка через банк', 'оформление 20–30 минут'],
-        why: 'Человек ждал и раздражён. Извиниться или честно сказать про время, и дать конкретный вариант: задержаться или назначить завтра.',
-        do: { stay: { label: 'Начать оформление', v: 1 }, tomorrow: { label: 'Записать на завтра, 9:00', v: 1 }, boss: { label: 'Позвать старшего', v: 1 }, refuse: { label: 'Отказать: касса закрывается', v: 0 } },
-        say: { sorry: { label: 'Извините, что пришлось ждать', v: 2 }, honest: { label: 'Честно: до 18:00 не успеем', v: 2 }, bank: { label: 'Это решает банк, не мы', v: 0 }, promise: { label: 'Банк точно одобрит', v: -1 } } },
-      { id: 'R3K', who: 'kamola', comp: 'rules', line: 'Левый наушник перестал работать. Поменяете?',
+      { id: 'R3U', who: 'ulugbek', comp: 'needs', stress: 1, short: 'Улугбек: обмен до закрытия',
+        line: 'Я жду с половины шестого. Экран полосит. Обмен успеете оформить до закрытия?', soreLine: 'Ну? Экран полосит, я полчаса стою. Обмен успеете или нет?',
+        receipt: ['📺 Телевизор 55″', 'куплен 20 дней назад · чек есть', '📦 на складе: 2 шт. · проверка 20–30 минут'],
+        why: 'Человек ждал и раздражён. Извиниться или честно сказать про время и дать конкретный вариант: начать сейчас или записать на утро. Обещать обмен сегодня, когда проверка дольше, чем осталось до закрытия, нельзя.',
+        do: { stay: { label: 'Начать оформление', v: 1, min: 25, then: 'Проверка и обмен заняли 25 минут: касса закрылась позже, чем в 18:00.' }, tomorrow: { label: 'Записать на завтра, 10:00', v: 1 }, boss: { label: 'Позвать старшего', v: 0, fx: { all: -1 }, then: 'Дилшод: «Обмен оформляете вы, я тут не помогу. Скажите человеку честно, успеваем или нет».' }, refuse: { label: 'Отказать: касса закрывается', v: 0 } },
+        say: { sorry: { label: 'Извините, что пришлось ждать', v: 2 }, honest: { label: 'Честно: до 18:00 не успеем', v: 2 },
+          bank: { label: 'Это решает сервис, не мы', v: 0 }, promise: { label: 'Обменяем сегодня, точно успеем', v: -1, later: 'Проверка идёт 20–30 минут, а касса закрывается в 18:00: Улугбеку пообещали то, что не успеть.' } } },
+      { id: 'R3K', who: 'kamola', comp: 'rules', short: 'Камола: наушники, модели нет',
+        line: 'Левый наушник перестал работать. Мне без наушников две недели никак. Верните деньги, я куплю другие.', soreLine: 'Ну что, наушники примете или мне уходить? Левый не работает, верните деньги.',
         receipt: ['🎧 Наушники', 'куплены 2 месяца назад · чек есть', '📦 на складе: 0 шт.'],
-        why: 'Модели нет — по правилам ремонт, до 14 дней. Честный срок важнее, чем успокоить быстрым обещанием.',
-        do: { repair: { label: 'Ремонт по гарантии', v: 2 }, other: { label: 'Обмен на другую модель', v: 0 }, discount: { label: 'Новые со скидкой', v: -1 }, refuse: { label: 'Отказать', v: -1 } },
-        say: { term: { label: 'Ремонт до 14 дней, сообщим по СМС', v: 2 }, how: { label: 'Как именно перестал работать?', v: 1 }, none: { label: 'Такой модели нет, ничего не сделаю', v: 0 }, fast: { label: 'Починят дня за три', v: -1 } } },
+        why: 'Деньги возвращают в течение 10 дней, а прошло два месяца; модели нет, значит по правилам ремонт до 14 дней. Подменных наушников в правилах нет: их нельзя обещать. Честный срок важнее, чем успокоить обещанием.',
+        do: { repair: { label: 'Ремонт по гарантии', v: 2 }, refund: { label: 'Вернуть деньги', v: -1, later: 'Дилшод увидит возврат денег через два месяца, который он не разрешал.' },
+          boss: { label: 'Позвать старшего', v: 1, then: 'Дилшод: «Тут по правилам ремонт, это можно было решить без меня».' }, other: { label: 'Обмен на другую модель', v: -1, later: 'Дилшод увидит обмен на другую модель, который он не разрешал.' } },
+        say: { term: { label: 'Ремонт до 14 дней, сообщим по СМС', v: 2 }, how: { label: 'Покажите, как именно не работает?', v: 1 },
+          faster: { label: 'По правилам до 14 дней, но обычно быстрее', v: 1 }, temp: { label: 'Дадим вам другие наушники на время ремонта', v: -1, later: 'Других наушников на время ремонта в магазине нет: Камола придёт за ними завтра.' } } },
     ] },
 ];
 
-const TURNS = ROUNDS.flatMap((r) => [r.q, ...r.turns].map((t) => ({ ...t, round: r })));
-const POINTS = (sum) => (sum >= 3 ? 2 : sum >= 1 ? 1 : 0);
-const COMPS = { queue: 'Очередь и приоритеты', care: 'Спокойствие и забота', rules: 'Правила и честные обещания' };
+const TURNS = ROUNDS.flatMap((r) => [r.q, ...(r.x ? [r.x] : []), ...(r.y ? [r.y] : []), ...(r.leaver ? [{ ...r.leaver.warn, kind: 'w', who: r.leaver.who }] : []), ...r.turns].map((t) => ({ ...t, round: r })));
+// Best move = the best till pick and the best phrase together (2); one step short of it (1); else 0.
+const bestOf = (opts) => Math.max(...Object.values(opts).map((o) => o.v));
+const pointsOf = (t, pick) => {
+  const sum = t.do[pick[0]].v + (t.say ? t.say[pick[1]].v : 0), best = bestOf(t.do) + (t.say ? bestOf(t.say) : 0);
+  return sum >= best ? 2 : sum >= Math.max(1, best - 1) ? 1 : 0;
+};
+const COMPS = { queue: 'Справедливо ведёт очередь', needs: 'Узнаёт, что нужно, и решает', rules: 'Держит правила и честные обещания', calm: 'Держится под давлением', senior: 'Между старшим и покупателем' };
 const { el } = Lab;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const shuffled = (keys) => keys.map((k) => [Math.random(), k]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
-const valueOf = (t, [d, s]) => t.do[d].v + t.say[s].v;
+const clamp = (n) => Math.max(0, Math.min(MAX, n));
+let stickerOpen = true; // folded once, it stays folded for the rest of the shift
+let stickerTouched = false; // on a phone it folds itself after the first moment, unless the candidate chose
 let promisedCall = false; // R2: «Старший перезвонит» comes back at the end of the shift
+// The shift's own story for the candidate's end screen: numbers and what happens next, never a mark (G3).
+const STORY = { served: 0, left: 0, upset: 0, later: [] };
+// How a customer leaves the till, from the phrase: a promise pleases now and comes back later.
+const react = (k, p, promised, sayBest) => {
+  const { name, f, upset, thanks } = PEOPLE[k];
+  if (promised) return [f ? `${name} ушла довольная.` : `${name} ушёл довольный.`, 0];
+  if (p === 2) return [`${name}: «${thanks}»`, 0];
+  if (p === 1 || sayBest) return [f ? `${name} кивнула и ушла.` : `${name} кивнул и ушёл.`, 0];
+  return [f ? `${name} ушла недовольная: «${upset}»` : `${name} ушёл недовольный: «${upset}»`, 1];
+};
+// Which second push the shouter makes: to a polite or a sharp answer, and whether he is being taken first.
+const pushHow = (r, xp) => (r.x.boss ? (r.x.do[xp[0]].riles || r.x.say[xp[1]].riles ? 'bad' : 'calm')
+  : (r.x.do[xp[0]].first ? 'first' : '') + (r.x.say[xp[1]].calm ? 'calm' : 'bad'));
+// A line that differs by customer (the senior's wave: whoever waits answers) or is the same for all.
+const forWho = (v, who) => (typeof v === 'string' ? v : v[who]);
+const fixHow = (h) => (h === 'firstcalm' ? 'firstCalm' : h === 'firstbad' ? 'firstBad' : h);
+const toClock = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
 
 // Small line icons for a customer's mood (drawn for this page).
 const ICON = {
@@ -314,6 +535,7 @@ const ICON = {
   now: '<circle cx="8" cy="8" r="6.3"/><circle cx="8" cy="8" r="2.4"/>',
   gone: '<circle cx="8" cy="8" r="6.3"/><path d="M5.8 5.8l4.4 4.4M10.2 5.8l-4.4 4.4"/>',
   off: '<circle cx="8" cy="8" r="6.3"/><path d="M5.2 8.2l1.9 1.9 3.8-4"/>',
+  talk: '<path d="M2.5 3.5h8v5.5h-4l-2.5 2v-2h-1.5z"/><path d="M10.5 6h3v5.5h-1.5v2l-2.5-2h-2.5v-1.5"/>',
 };
 const icon = (tone) => el('span', { class: 'ic', 'aria-hidden': 'true', html: `<svg viewBox="0 0 16 16">${ICON[tone]}</svg>` });
 const avatar = (k, cls = '') => {
@@ -325,6 +547,8 @@ const TITLES = { R1: 'Утреннее открытие кассы', R2: 'Обе
 
 const roundScreen = (r, n) => ({ id: r.id, render(body, answer) {
   const state = Object.fromEntries(r.queue.map((k) => [k, 'wait'])); // wait | now | done | left
+  const pat = { ...r.pat };
+  let shouting = false;
   const cap = el('div', { class: 'cap' });
   const queue = el('div', { class: 'queue' });
   const scene = el('div', { class: 'scene', 'aria-live': 'polite' });
@@ -333,79 +557,128 @@ const roundScreen = (r, n) => ({ id: r.id, render(body, answer) {
   const cover = el('div', { class: 'cover' }, el('div', { class: 'box' },
     el('div', { class: 'clock' }, r.clock), el('div', { class: 'sub' }, `Суббота · ${r.title} · волна ${n + 1} из 3`),
     el('h2', {}, TITLES[r.id]), el('p', {}, r.intro),
-    ...(n === 0 ? [el('p', {}, 'Ты на кассе возвратов магазина бытовой техники. Старший смены — Дилшод, он на складе. Правила магазина — на жёлтом стикере у кассы.')] : []),
+    ...(n === 0 ? [el('p', {}, 'Вы на кассе возвратов магазина бытовой техники. Правила магазина — на жёлтом стикере у кассы. Старший смены Дилшод на складе, его можно вызвать по рации: только он может дать скидку или разрешить что-то не по правилам.'),
+      el('p', { class: 'hintpat' }, el('span', { class: 'pat g', 'aria-hidden': 'true' }, el('i', { class: 'on' }), el('i', { class: 'on' }), el('i', { class: 'on' }), el('i')),
+        'Полоска и лицо у покупателя — его терпение. Оно тает, пока человек ждёт, и быстрее, когда кто-то кричит.')] : []),
     el('button', { type: 'button' }, n === 0 ? 'Открыть кассу' : 'Дальше')));
+  const mini = el('span', { class: 'mini', 'aria-hidden': 'true' });
   const dots = el('span', { class: 'steps', 'aria-hidden': 'true' }, ...[0, 1, 2].map((i) => el('i', { class: i < n ? 'was' : i === n ? 'cur' : '' })));
   body.append(el('div', { class: 'shift' },
     el('header', { class: 'top' }, el('div', { class: 'in' },
-      el('b', { class: 'brand' }, 'ТехноСервис'), el('span', { class: 'when' }, el('span', { class: 'mono' }, r.clock), el('span', { class: 'day' }, ` · Суббота · ${r.title}`)),
-      el('span', { class: 'wave' }, dots, `Волна ${n + 1} из 3`))),
+      el('b', { class: 'brand' }, 'ТехноСервис'), el('span', { class: 'when' }, el('span', { class: 'mono clk' }, r.clock), el('span', { class: 'day' }, ` · Суббота · ${r.title}`)),
+      el('span', { class: 'wave' }, dots, mini, el('span', {}, `Волна ${n + 1} из 3`)))),
     el('div', { class: 'work' },
       el('div', { class: 'panel hall' },
         el('div', { class: 'hero' }, el('img', { src: 'img/counter.jpg', alt: '' }), el('div', { class: 'veil' },
-          el('div', { class: 'line' }, el('span', { class: 'mono' }, r.clock), ` · Суббота · ${r.title}`), el('div', {}, el('small', {}, `Ситуация ${n + 1} из 3`), el('h2', {}, TITLES[r.id])))),
+          el('div', { class: 'line' }, el('span', { class: 'mono clk' }, r.clock), ` · Суббота · ${r.title}`), el('div', {}, el('small', {}, `Ситуация ${n + 1} из 3`), el('h2', {}, TITLES[r.id])))),
         el('div', { class: 'pad' }, cap, queue, scene, event)),
       till),
     cover));
 
+  const waiting = (k) => state[k] === 'wait';
+  const shown = { ...pat }; // what the bars showed last time: a drop since then flashes
+  const lastMood = {};
+  const patBar = (k) => {
+    const v = pat[k], was = shown[k], tone = v >= 3 ? 'g' : v === 2 ? 'a' : 'r';
+    return el('div', { class: `patw ${tone}` }, el('span', { class: 'pl' }, v ? 'Терпение' : 'Терпение на нуле', ...(was > v ? [el('b', { class: 'dn' }, `−${was - v}`)] : [])),
+      el('div', { class: `pat ${tone}`, title: `Терпение ${v} из ${MAX}` },
+        ...Array.from({ length: MAX }, (_, i) => el('i', { class: i < v ? 'on' : i < was ? 'lost' : '' })), el('span', { class: 'sr' }, `${v} из ${MAX}`)));
+  };
+  let pushing = false, erupted = false, pushWho = null;
+  const sore = new Set(); // customers left shouting: they remember it at the till
+  const shouter = () => (r.x ? (r.x.boss ? pushWho : r.x.who) : null);
+  const moodOf = (k, st, loud) => (st === 'left' ? '😤' : st !== 'wait' ? '' : loud ? '🤬' : pat[k] === 0 ? '😡' : pat[k] === 1 ? '😠'
+    : erupted && shouter() === k ? (pushing ? '😠' : '😒') : shouting ? '😟' : pat[k] === 2 ? '😐' : '🙂');
   const paintQueue = () => {
     const left = r.queue.filter((k) => state[k] === 'wait' || state[k] === 'now').length;
     cap.replaceChildren(el('span', {}, left ? `Очередь · ${left} чел.` : 'Очередь пуста'));
     queue.replaceChildren(...r.queue.map((k, i) => {
       const p = PEOPLE[k], st = state[k];
-      const [long, short, tone] = {
+      const loud = (shouting || pushing) && shouter() === k && st === 'wait';
+      const low = st === 'wait' && pat[k] <= 1;
+      const nervous = shouting && st === 'wait' && !loud && !low;
+      const [long, short, tone] = loud ? (shouting ? ['Кричит на весь зал', 'Кричит', 'bad'] : ['Давит ещё раз', 'Давит', 'bad']) : low ? ['Теряет терпение', 'На пределе', 'bad'] : nervous ? ['Нервничает из-за крика', 'Нервничает', 'warn'] : {
         wait: [p.mood, p.short, p.t], now: ['Сейчас у кассы', 'У кассы', 'now'],
-        done: [p.f ? 'Обслужена' : 'Обслужен', p.f ? 'Обслужена' : 'Обслужен', 'off'], left: [p.f ? 'Ушла без ответа' : 'Ушёл без ответа', p.f ? 'Ушла' : 'Ушёл', 'gone'],
+        done: [p.f ? 'Обслужена' : 'Обслужен', p.f ? 'Обслужена' : 'Обслужен', 'off'], left: [p.f ? 'Ушла, не дождавшись' : 'Ушёл, не дождавшись', p.f ? 'Ушла' : 'Ушёл', 'gone'],
       }[st];
-      return el('div', { class: `qc q-${st}` }, el('div', { class: 'qtop' }, avatar(k), el('span', { class: 'no' }, `№${i + 1}`)),
+      const mood = moodOf(k, st, loud);
+      const face = el('span', { class: `mood${mood !== lastMood[k] ? ' bump' : ''}`, 'aria-hidden': 'true' }, mood);
+      lastMood[k] = mood;
+      return el('div', { class: `qc q-${st}${loud ? ' q-loud' : ''}` }, el('div', { class: 'qtop' }, el('span', { class: 'avw' }, avatar(k), face), el('span', { class: 'no' }, `№${i + 1}`)),
         el('div', { class: 'qn' }, p.name), el('div', { class: 'ctx' }, p.ctx),
-        el('div', { class: `st ${tone}` }, icon(tone), el('span', { class: 'lg' }, long), el('span', { class: 'sm' }, short)));
+        el('div', { class: `st ${tone}` }, icon(tone), el('span', { class: 'lg' }, long), el('span', { class: 'sm' }, short)),
+        ...(st === 'wait' ? [patBar(k)] : []));
     }));
+    Object.assign(shown, pat);
+    mini.replaceChildren(...r.queue.filter(waiting).map((k) => el('span', { title: PEOPLE[k].name }, moodOf(k, 'wait', (shouting || pushing) && shouter() === k))));
+  };
+  // Grumbling over the cards while the candidate reads: drawn by CSS from data-say, so it never enters the page text,
+  // and it changes nothing in the shift.
+  const MUTTER = { loud: ['№;%?*!', '#@%!!', 'Безобразие!', 'Да сколько можно?!'], low: ['Ну долго ещё?', 'Эх…', '*вздыхает*', '*смотрит на часы*'],
+    nervous: ['*косится на крикуна*', 'Ой…', '*прижимает сумку*'] };
+  const grumble = () => {
+    for (const c of queue.children) delete c.dataset.say;
+    const who = r.queue.map((k, i) => [k, queue.children[i]]).filter(([k, c]) => c && waiting(k) && (pat[k] <= 1 || shouting || pushing));
+    if (!who.length) return;
+    const [k, c] = who[Math.floor(Math.random() * who.length)];
+    const kind = (shouting || pushing) && shouter() === k ? 'loud' : pat[k] <= 1 ? 'low' : 'nervous';
+    c.dataset.say = Lab.tr(MUTTER[kind][Math.floor(Math.random() * MUTTER[kind].length)]);
   };
   const typing = async (box, text) => {
     box.append(el('span', { class: 'dots' }, el('i'), el('i'), el('i')));
     await wait(Math.min(1600, 400 + text.length * 10));
-    box.lastChild.replaceWith(text);
+    box.lastChild.replaceWith(...Lab.tr(text).split(/([#№;%?*@!]{4,})/).map((x, i) => (i % 2 ? el('span', { class: 'cuss', title: 'ругается' }, x) : x)));
   };
   const brief = async (text) => {
     const t = el('div', { class: 'tx' });
     scene.replaceChildren(el('div', { class: 'brief' }, el('div', { class: 'lbl' }, 'Вводная по ситуации'), t));
     await typing(t, text);
   };
-  const says = async (k, text) => {
+  const bubble = async (k, text, add, cls = '') => {
     const b = el('div', { class: 'bubble' }, el('span', { class: 'nm' }, PEOPLE[k].name));
-    scene.replaceChildren(el('div', { class: 'says' }, avatar(k, 'big'), b));
+    const row = el('div', { class: `says ${cls}` }, avatar(k, 'big'), b);
+    if (add) scene.append(row); else scene.replaceChildren(row);
     await typing(b, text);
   };
-  const reply = (text) => scene.append(el('div', { class: 'me' }, el('span', { class: 'nm' }, 'Ты'), text));
-  const tell = (text, bad) => { event.textContent = text; event.className = `event${bad ? ' bad' : ''}`; };
-  const sticker = el('div', { class: 'sticker', role: 'note', 'aria-label': 'Правила магазина' }, el('div', { class: 'sh' }, '📌 Правила магазина'),
-    el('ul', {}, ...RULES.map(([i, k, d]) => el('li', {}, el('span', { 'aria-hidden': 'true' }, i), el('span', {}, el('b', {}, k), ': ', d)))));
+  const reply = (text) => scene.append(el('div', { class: `me${text.startsWith('(') ? ' mute' : ''}` }, el('span', { class: 'nm' }, 'Вы'), text));
+  const tell = (text, bad) => {
+    if (!text) { event.replaceChildren(); return; }
+    event.append(el('div', { class: bad ? 'bad' : '' }, text));
+    while (event.children.length > 3) event.firstChild.remove();
+  };
+  const note = (text, bad) => { if (text) scene.append(el('div', { class: `note${bad ? ' bad' : ''}` }, text)); };
+  // The same note moves from moment to moment, so folding it once keeps it folded.
+  const sticker = el('details', { class: 'sticker', ...(stickerOpen ? { open: '' } : {}) },
+    el('summary', { class: 'sh' }, el('span', {}, '📌 Правила магазина'), el('span', { class: 'peek' }, '10 дней — деньги · брак — обмен или ремонт · доставка 10–18, от 1 000 000 бесплатно · касса до 18:00 · скидки — только Дилшод')),
+    el('ul', {}, ...RULES.map(([i, k, d]) => el('li', {}, el('span', { 'aria-hidden': 'true' }, i), el('span', {}, el('b', {}, k), ': ', d)))),
+    el('div', { class: 'boss' }, el('span', { 'aria-hidden': 'true' }, BOSS_RULE[0]), el('span', {}, el('b', {}, BOSS_RULE[1]), ': ', BOSS_RULE[2])));
 
+  sticker.addEventListener('toggle', () => { stickerOpen = sticker.open; stickerTouched = true; });
   // What a "do" option shows: a person's face, name and a line about them; or an icon tile; or plain text in the till.
   const face = (t, k) => {
-    const label = t.do[k].label.replace(/(\d) (\d)/g, '$1 $2');
-    if (t.receipt) return [el('span', { class: 'tx' }, label)];
-    const who = k === 'boss' ? 'dilshod' : PEOPLE[k] ? k : null;
+    const o = t.do[k];
+    const label = Lab.tr(o.label).replace(/(\d) (\d)/g, '$1 $2');
+    if (t.receipt || t.kind === 'w' || t.kind === 'y') return [el('span', { class: 'tx' }, label)];
+    const who = o.who || (PEOPLE[k] ? k : null);
+    if (who) return [avatar(who), el('span', { class: 'tx' }, el('b', {}, label), el('small', {}, PEOPLE[who].ctx))];
     const [glyph, ...rest] = label.split(' ');
-    if (!who) return [el('span', { class: 'tile', 'aria-hidden': 'true' }, glyph), el('span', { class: 'tx' }, rest.join(' '))];
-    return [avatar(who), el('span', { class: 'tx' }, el('b', {}, rest.join(' ')), el('small', {}, PEOPLE[who].ctx))];
+    return [el('span', { class: 'tile', 'aria-hidden': 'true' }, glyph), el('span', { class: 'tx' }, rest.join(' '))];
   };
-  // One system button and one phrase; "Готово" when both are chosen.
+  // One till pick and one phrase; "Готово" when both are chosen.
   const choose = (t) => new Promise((done) => {
-    const sel = { do: null, say: null };
+    const sel = { do: null, say: t.say ? null : '-' };
     const go = el('button', { type: 'button', class: 'done', disabled: '' }, 'Готово →');
-    const hint = el('span', { class: 'hint' }, 'Выбери оба варианта');
+    const hint = el('span', { class: 'hint' }, 'Выберите оба варианта');
     const group = (kind, cls) => {
       const box = el('div', { class: cls });
       shuffled(Object.keys(t[kind])).forEach((k, i) => {
         const b = el('button', { type: 'button', class: 'pick', 'aria-pressed': 'false' },
-          ...(kind === 'say' ? [el('span', { class: 'lt' }, LETTERS[i]), el('span', { class: 'tx' }, t.say[k].label)] : face(t, k)), el('span', { class: 'rd' }, '✓'));
+          ...(kind === 'say' ? [el('span', { class: 'lt' }, LETTERS[i]), el('span', { class: 'tx' }, t.say[k].label)] : face(t, k)), el('span', { class: 'rd', 'aria-hidden': 'true' }));
         b.onclick = () => {
           sel[kind] = k;
           for (const x of box.children) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); }
           go.disabled = !(sel.do && sel.say);
-          hint.textContent = go.disabled ? (sel.do ? 'Теперь выбери, что скажешь' : 'Теперь выбери действие') : 'Можно жать «Готово»';
+          hint.textContent = Lab.tr(go.disabled ? (sel.do ? 'Теперь выберите, что скажете' : 'Теперь выберите действие') : 'Можно нажать «Готово»');
         };
         box.append(b);
       });
@@ -414,123 +687,374 @@ const roundScreen = (r, n) => ({ id: r.id, render(body, answer) {
     // A queue moment has no receipt: the hall already shows who is waiting.
     const receipt = t.receipt && el('div', { class: 'receipt' }, el('div', { class: 'rh' }, 'ЧЕК · ПОКУПКА'),
       el('div', { class: 't' }, t.receipt[0]), ...t.receipt.slice(1).map((x) => el('div', {}, x)));
+    const h1 = t.head || (t.receipt ? '1. Что сделаете в системе' : t.kind ? '1. Что сделаете' : '1. Кого позовёте первым');
+    if (!t.say) hint.textContent = Lab.tr('Выберите вариант');
     till.replaceChildren(
-      el('div', { class: `papers${receipt ? ' two' : ''}` }, ...(receipt ? [receipt] : []), sticker),
-      el('div', { class: 'grp' }, el('div', { class: 'h' }, t.receipt ? '1. Что сделаешь в системе' : '1. Кого позовёшь первым', el('small', {}, 'Выбери одно')), group('do', 'sys')),
-      el('div', { class: 'grp' }, el('div', { class: 'h' }, '2. Что скажешь', el('small', {}, 'Выбери реплику')), group('say', 'say')),
+      ...(t.kind === 'x' ? [el('div', { class: 'alarm' }, icon('bad'), el('span', {}, `${PEOPLE[t.who].name} ${t.verb || (t.who === 'sanjar' ? 'торопит' : 'кричит')} — что делаете?`))] : []),
+      ...(t.kind === 'w' ? [el('div', { class: 'alarm info' }, icon('warn'), el('span', {}, `${PEOPLE[t.who].name} спрашивает, долго ли ещё`))] : []),
+      ...(t.kind === 'y' ? [el('div', { class: 'alarm' }, icon('bad'), el('span', {}, `${PEOPLE[t.who].name} ${t.verb2 || 'не унимается'} — что ответите?`))] : []),
+      ...(t.kind === 'w' || t.kind === 'y' ? [] : [el('div', { class: `papers${receipt ? ' two' : ''}` }, ...(receipt ? [receipt] : []), sticker)]),
+      el('div', { class: 'grp' }, el('div', { class: 'h' }, h1, el('small', {}, 'Выберите одно')), group('do', t.kind === 'w' || t.kind === 'y' ? 'say' : 'sys')),
+      ...(t.say ? [el('div', { class: 'grp' }, el('div', { class: 'h' }, '2. Что скажете', el('small', {}, 'Выберите реплику')), group('say', 'say'))] : []),
       el('div', { class: 'foot' }, hint, go));
     go.onclick = () => {
+      if (matchMedia('(max-width: 600px)').matches) { stickerOpen = false; sticker.open = false; }
       till.replaceChildren(el('div', { class: 'idle' }, `✓ ${t.do[sel.do].label}`));
-      done([sel.do, sel.say]);
+      done(t.say ? [sel.do, sel.say] : [sel.do]);
     };
   });
 
   const picked = {};
+  const out = { left: [], calmed: [] };
+  const served = [];
+  const lv = r.leaver;
+  // Applies a picked option's effects; returns the till's line about what happened, if any.
+  const apply = (o) => {
+    for (const [k, d] of Object.entries(o.fx || {})) for (const w of k === 'all' ? r.queue : [k]) if (waiting(w)) pat[w] = clamp(pat[w] + d);
+    if (o.serve && lv && !waiting(lv.who)) return null; // already answered by the other pick
+    if (o.serve && lv) { state[lv.who] = 'done'; STORY.served += 1; }
+    if (o.calm) shouting = false;
+    if (o.loud) shouting = true;
+    if (o.later) STORY.later.push(o.later);
+    if (o.min) later(o.min);
+    return o.then;
+  };
+  const leaveCheck = () => {
+    if (!lv || !waiting(lv.who) || pat[lv.who] > 0) return false;
+    state[lv.who] = 'left';
+    out.left.push(lv.who);
+    paintQueue();
+    tell(lv.gone({ shouting, served }), true);
+    STORY.left += 1;
+    return true;
+  };
+  let mins = Number(r.clock.split(':')[0]) * 60 + Number(r.clock.split(':')[1]);
+  const later = (m) => { mins += m; body.querySelectorAll('.clk').forEach((x) => { x.textContent = toClock(mins); }); };
+  let warned = false;
+  // The quick-errand customer asks once, when one point of patience is left.
+  const warnIfLow = async () => {
+    if (!lv || warned || !waiting(lv.who) || pat[lv.who] !== 1) return;
+    warned = true;
+    await bubble(lv.who, lv.warn.line);
+    const wp = await choose({ ...lv.warn, kind: 'w', who: lv.who });
+    picked[lv.warn.id] = wp;
+    tell(apply(lv.warn.do[wp[0]]) || '');
+    paintQueue();
+    await wait(1200);
+  };
+  const upset = { n: 0, who: [] };
+  // One step of the shift: everyone still waiting loses one point, and one more while someone shouts.
+  const tick = () => { for (const k of r.queue) if (waiting(k)) pat[k] = clamp(pat[k] - 1 - (shouting && k !== r.x?.who ? 1 : 0)); };
+
   const play = async () => {
+    const grumbling = setInterval(grumble, 2600);
     paintQueue();
     till.replaceChildren(el('div', { class: 'idle' }, '…'));
-    if (r.id === 'R3' && promisedCall) { tell('☎️ Звонит Гульноза: «Мне так никто и не перезвонил!» Дилшод: «Я ей ничего не обещал».', true); await wait(1200); }
+    if (r.id === 'R3' && promisedCall) { tell('☎️ Звонит Гульноза, у которой в обед был утюг: «Мне так никто и не перезвонил!» Дилшод: «Я ей ничего не обещал».', true); await wait(1200); }
     await brief(r.q.line);
-    picked[r.q.id] = await choose(r.q);
-    reply(r.q.say[picked[r.q.id][1]].label);
-    const first = picked[r.q.id][0];
-    const order = r.turns[1].who === first ? [...r.turns].reverse() : r.turns;
-    for (const t of order) {
+    const qp = await choose(r.q);
+    picked[r.q.id] = qp;
+    reply(r.q.say[qp[1]].label);
+    const said = [apply(r.q.do[qp[0]]), apply(r.q.say[qp[1]])].filter(Boolean);
+    paintQueue();
+    if (said.length) tell(said.join(' '));
+    leaveCheck();
+    await wait(said.length ? 1400 : 0);
+    let order = r.turns[1].who === qp[0] ? [r.turns[1], r.turns[0]] : [...r.turns];
+    let xSeen = !r.x;
+    for (let i = 0; i < order.length; i++) {
+      const t = order[i];
       await wait(900);
+      if (r.x && t.who === shouter()) shouting = false;
       state[t.who] = 'now';
       paintQueue();
-      await says(t.who, t.line);
-      picked[t.id] = await choose(t);
-      if (picked[t.id][1] === 'callback') promisedCall = true;
-      reply(t.say[picked[t.id][1]].label);
-      await wait(1100);
+      await bubble(t.who, sore.has(t.who) && t.soreLine ? t.soreLine : t.line);
+      if (!xSeen && (r.x.boss || waiting(r.x.who))) {
+        xSeen = true;
+        if (!r.x.boss) pat[r.x.who] = clamp(pat[r.x.who] - 1); // he watches the one at the till
+        if (r.x.when(pat)) {
+          shouting = true;
+          erupted = true;
+          // The shouting spreads: everyone else in the queue loses a point at once.
+          for (const k of r.queue) if (k !== r.x.who && waiting(k)) pat[k] = clamp(pat[k] - 1);
+          paintQueue();
+          await wait(500);
+          await bubble(r.x.who, r.x.line, true, 'loud');
+          if (!leaveCheck()) tell(typeof r.x.event === 'function' ? r.x.event(waiting) : r.x.event, true);
+          const xp = await choose(r.x);
+          picked[r.x.id] = xp;
+          const quoted = Lab.tr(r.x.do[xp[0]].label).match(/[«“"](.+)[»”"]/); // a till pick that is itself a phrase is said too
+          if (quoted) reply(quoted[1]);
+          reply(r.x.say[xp[1]].label);
+          const lines = [apply(r.x.do[xp[0]]), apply(r.x.say[xp[1]])].filter(Boolean);
+          const name = PEOPLE[r.x.who].name;
+          lines.push(r.x.after ? r.x.after[shouting ? 'loud' : 'calm'] || '' : shouting ? `${name} продолжает возмущаться на весь зал.` : `${name} сбавил тон, но ещё недоволен.`);
+          paintQueue();
+          note(lines.filter(Boolean).join(' '), shouting);
+          tell('');
+          // He comes back at the answer once more: does the tone hold on the second push?
+          const who = r.y && (r.y.dyn ? r.queue.find(waiting) : r.y.who);
+          if (r.y && who) {
+            await wait(1200);
+            const how = pushHow(r, xp);
+            pushWho = who;
+            pushing = true;
+            paintQueue();
+            await bubble(who, (r.y.dyn ? r.y.lines[who] : r.y.lines)[fixHow(how)], true, 'loud');
+            const yp = await choose({ ...r.y, who });
+            picked[r.y.id] = r.y.dyn ? [...yp, who] : yp;
+            pushing = false;
+            reply(r.y.do[yp[0]].label);
+            const yl = [apply(r.y.do[yp[0]])].filter(Boolean);
+            // Swearing again spreads like the first time: the bars drop with the words.
+            if (shouting) for (const k of r.queue) if (k !== who && waiting(k)) pat[k] = clamp(pat[k] - 1);
+            paintQueue();
+            if (shouting) { sore.add(who); await bubble(who, forWho(r.y.loud, who), true, 'loud'); yl.push(r.y.loudEvent); } else yl.push(forWho(r.y.calmed, who));
+            note(yl.join(' '), shouting);
+            if (leaveCheck()) await wait(1600);
+          }
+          if (r.x.do[xp[0]].first) {
+            state[t.who] = 'wait';
+            order = [order.find((u) => u.who === r.x.who), t];
+            i = -1;
+            await wait(1400);
+            continue;
+          }
+          await wait(800);
+        } else {
+          out.calmed.push(r.x.id);
+          paintQueue();
+        }
+      }
+      const tp = await choose(t);
+      picked[t.id] = tp;
+      if (tp[1] === 'callback') promisedCall = true;
+      reply(t.say[tp[1]].label);
+      const did = [apply(t.do[tp[0]]), apply(t.say[tp[1]])].filter(Boolean);
+      if (did.length) tell(did.join(' '));
+      await wait(did.length ? 1800 : 900);
       state[t.who] = 'done';
+      served.push(PEOPLE[t.who].acc);
+      STORY.served += 1;
+      later(4);
+      tick();
       paintQueue();
-      // The same neutral line after every pick: the customer is done, with no hint whether the pick was good (A3).
-      tell(`✓ Вопрос закрыт — ${PEOPLE[t.who].name} ${PEOPLE[t.who].f ? 'ушла' : 'ушёл'}.`);
+      // How the customer leaves, from the phrase only; a promise pleases now and shows up in the shift's story.
+      const pleased = t.say[tp[1]].v < 0 || t.do[tp[0]].v < 0;
+      let [line, bad] = react(t.who, pointsOf(t, tp), pleased, t.say[tp[1]].v === bestOf(t.say));
+      // Someone left shouting does not thank you: at best a nod after a good answer, otherwise he leaves upset.
+      if (sore.has(t.who) && !bad && !pleased) [line, bad] = react(t.who, pointsOf(t, tp) === 2 ? 1 : 0, false, false);
+      upset.n += bad;
+      if (bad) upset.who.push(PEOPLE[t.who].name);
+      const still = shouting && shouter() && waiting(shouter());
+      if (still) await bubble(shouter(), r.x.boss ? forWho(r.y.again, shouter()) : r.x.again, true, 'loud');
+      tell([line, ...(still ? ['Из-за крика у всех тает терпение.'] : [])].join(' '), !!bad || still);
+      if (leaveCheck()) await wait(1600);
+      else if (i < order.length - 1) await warnIfLow();
     }
-    if (r.rest) {
+    if (lv && waiting(lv.who)) {
       await wait(900);
-      const ok = r.rest.ok.some((k) => picked[r.q.id].includes(k));
-      state[r.rest.who] = ok ? 'done' : 'left';
+      state[lv.who] = 'done';
+      STORY.served += 1;
       paintQueue();
-      tell(ok ? r.rest.yes : r.rest.no);
+      tell(lv.stayed);
     }
+    if (r.x && r.x.boss && picked[r.x.id] && mins > 18 * 60) {
+      await wait(900);
+      await bubble('dilshod', picked[r.x.id][0] === 'ask' ? 'Ну всё, закрываемся. Спасибо, что дооформили людей.' : `Уже ${toClock(mins)}! Я из-за кассы отчёт задерживаю.`, true);
+      await wait(1800);
+    }
+    STORY.upset += upset.n;
+    clearInterval(grumbling);
     await wait(600);
     scene.replaceChildren();
-    answer({ ...picked });
+    out.upset = upset.n;
+    answer({ ...picked, out });
     // The shell's hidden button moves on; the till shows its own.
     const next = el('button', { type: 'button', class: 'done' }, n < 2 ? 'Следующая волна →' : 'Закрыть смену →');
     next.onclick = () => document.querySelector('main > .primary').click();
-    till.replaceChildren(el('div', { class: 'idle' }, el('p', {}, n < 2 ? `Волна ${n + 1} из 3 закончилась.` : 'Смена закончилась.'), next));
+    const gone = r.queue.filter((k) => state[k] === 'left').map((k) => PEOPLE[k].name);
+    const tally = el('ul', { class: 'tally' },
+      el('li', {}, `Обслужены: ${r.queue.filter((k) => state[k] === 'done').length} из ${r.queue.length}`),
+      el('li', {}, gone.length ? `Ушли, не дождавшись: ${gone.join(', ')}` : 'Никто не ушёл, не дождавшись'),
+      el('li', {}, upset.n ? `Ушли недовольными: ${upset.who.join(', ')}` : 'Недовольных нет'));
+    const story = n < 2 ? [] : [el('div', { class: 'story' }, el('b', {}, `За смену: обслужены ${STORY.served}, ушли не дождавшись ${STORY.left}, ушли недовольными ${STORY.upset}.`))];
+    till.replaceChildren(el('div', { class: 'idle' }, el('p', {}, n < 2 ? `Волна ${n + 1} из 3 закончилась.` : 'Смена закончилась.'), tally, ...story, next));
   };
   paintQueue();
   cover.querySelector('button').onclick = () => { cover.remove(); play(); };
 } });
 
-// Per moment: the system pick's value plus the phrase's value; >=3 is 2 points, 1..2 is 1, else 0 (as in the sales chat).
+// Per moment: the till pick's value plus the phrase's value; >=3 is 2 points, 1..2 is 1, else 0 (as in the sales chat).
+// An outburst the candidate headed off (the angry customer was told how long) counts as the best move on it.
+const moments = (answers) => {
+  const picked = Object.assign({}, ...answers.map((x) => x.a));
+  const calmed = answers.flatMap((x) => (x.a && x.a.out ? x.a.out.calmed : []));
+  const left = answers.flatMap((x) => (x.a && x.a.out ? x.a.out.left : []));
+  const marks = TURNS.map((t) => {
+    if (picked[t.id]) return { t, pick: picked[t.id], p: pointsOf(t, picked[t.id]) };
+    if (calmed.includes(t.id)) return { t, p: 2, headed: true };
+    if (t.kind === 'w' && left.includes(t.who)) return { t, p: 0, gone: true };
+    return { t, p: null };
+  });
+  return { marks, left, picked };
+};
+const picks = (m) => (m.pick ? [m.t.do[m.pick[0]], ...(m.t.say ? [m.t.say[m.pick[1]]] : [])] : []);
 function score(answers) {
+  const { marks } = moments(answers);
   const comps = Object.fromEntries(Object.keys(COMPS).map((c) => [c, [0, 0]]));
-  const why = [];
+  const press = { calm: [0, 0], stress: [0, 0] };
   let harmful = 0;
-  for (const { a } of answers) {
-    for (const [tid, pair] of Object.entries(a)) {
-      const t = TURNS.find((x) => x.id === tid);
-      harmful += (t.do[pair[0]].v < 0) + (t.say[pair[1]].v < 0);
-      comps[t.comp][0] += POINTS(valueOf(t, pair)); comps[t.comp][1] += 1;
-      why.push(`${tid}:${pair.join('+')}`);
-    }
+  for (const m of marks) {
+    if (m.p == null) continue;
+    comps[m.t.comp][0] += m.p; comps[m.t.comp][1] += 1;
+    const side = press[m.t.stress ? 'stress' : 'calm'];
+    side[0] += m.p === 2; side[1] += 1;
+    harmful += picks(m).filter((o) => o.v < 0).length;
   }
   const levels = Object.fromEntries(Object.entries(comps).map(([c, [p, k]]) => [c, Lab.level(p, k)]));
-  return { levels, why, pushy: harmful, key: 'draft' };
+  const why = marks.filter((m) => m.p != null).map((m) => `${m.t.id}:${m.pick ? m.pick.join('+') : 'headed-off'}`);
+  return { levels, why, pushy: harmful, pressure: press, boss: marks.filter((m) => m.pick && m.pick[0] === 'boss').length, key: 'research-v7.4' };
 }
 
-// What the employer sees after the shift. The candidate never sees it in the product; in this prototype it closes the
-// test so testers see what a run gives HR. Levels come from score(); the key is a draft.
-const MEANING = {
-  queue: 'Идёт по очереди или пропускает с согласия, говорит людям, сколько ждать',
-  care: 'Сначала выясняет проблему, спокойно отвечает раздражённым',
-  rules: 'Решает по правилам магазина, не обещает за старшего и водителя',
+// What the employer sees after the shift, in the core's report format (the coffee-shop game). The candidate never sees
+// it in the product; in this prototype it closes the test so testers see what a run gives HR.
+const BAR = 3, EDGE = 2;
+const ASK = {
+  queue: 'Расскажите, как вы решали, кого обслужить первым, когда ждали сразу несколько человек и кто-то торопил.',
+  needs: 'Вспомните покупателя, который пришёл с одной просьбой, а нужно ему было другое. Как вы это поняли?',
+  rules: 'Расскажите о случае, когда покупатель просил то, что вы не могли разрешить сами. Что вы сказали и сделали?',
+  calm: 'Вспомните, когда клиент кричал при других людях. Что вы сделали в первую минуту?',
+  senior: 'Расскажите, когда старший требовал одно, а покупатель ждал другого. Что вы сказали покупателю?',
 };
+const MARK = { 2: ['✓', 'ok'], 1: ['—', 'part'], 0: ['✕', 'no'], null: ['◌', 'skip'] };
 function review(answers) {
-  const picked = Object.assign({}, ...answers.map((x) => x.a));
-  const { levels, pushy } = score(answers);
-  const gone = ROUNDS.filter((r) => r.rest && !r.rest.ok.some((k) => picked[r.q.id].includes(k))).map((r) => PEOPLE[r.rest.who].name);
-  const promised = Object.values(picked).some((p) => p[1] === 'callback');
-  const bar = (lv) => el('div', { class: 'lv' }, ...[1, 2, 3, 4, 5].map((i) => el('i', { class: lv && i <= lv ? 'on' : '' })));
-  const signal = (tone, text) => el('li', { class: tone }, icon(tone === 'ok' ? 'calm' : 'bad'), el('span', {}, text));
-  const MARK = [['✕', 'no'], ['~', 'part'], ['✓', 'ok']];
+  const { marks, left, picked } = moments(answers);
+  const { levels, pushy, pressure, boss } = score(answers);
+  const upsetN = answers.reduce((n, x) => n + ((x.a && x.a.out && x.a.out.upset) || 0), 0);
+  const plain = (s) => Lab.tr(s).replace(/^[^\p{L}\s(«]+ /u, ''); // drop an icon prefix, keep the words
+  const rude = marks.flatMap((m) => picks(m).filter((o) => o.rude).map((o) => ({ m, o })));
+  const silent = marks.filter((m) => m.t.kind === 'x' && !m.t.boss && m.pick && m.pick[1] === 'silent').length;
+  const blamed = marks.filter((m) => m.pick && m.t.say && m.t.say[m.pick[1]] && m.t.say[m.pick[1]].blame);
+  const harsh = rude.length + silent;
+  // Polite on the first outburst, sharp on the second push: the tone does not hold.
+  const cracks = ROUNDS.filter((r) => r.y && picked[r.x.id] && picked[r.y.id] && r.x.say[picked[r.x.id][1]].v >= 1 && r.y.do[picked[r.y.id][0]].rude).length;
+  // The two outbursts as they went, for the employer: what he shouted, what the candidate answered.
+  const talks = ROUNDS.filter((r) => r.x && picked[r.x.id]).map((r) => {
+    const xp = picked[r.x.id], yp = r.y && picked[r.y.id], nm = PEOPLE[r.x.who].name, yw = yp && (r.y.dyn ? yp[1] : r.y.who);
+    return { r, rows: [[nm, r.x.line], ['Кандидат', `${plain(r.x.do[xp[0]].label)} · «${r.x.say[xp[1]].label}»`],
+      ...(yp ? [[PEOPLE[yw].name, (r.y.dyn ? r.y.lines[yw] : r.y.lines)[fixHow(pushHow(r, xp))]], ['Кандидат', `«${r.y.do[yp[0]].label}»`]] : [])], marks: [pointsOf(r.x, xp), ...(yp ? [pointsOf(r.y, yp)] : [])] };
+  });
+  const lvl = (c) => levels[c];
+  const known = Object.keys(COMPS).filter((c) => lvl(c) != null);
+  const edge = known.filter((c) => lvl(c) === EDGE), below = known.filter((c) => lvl(c) < EDGE), low = known.filter((c) => lvl(c) < BAR);
+  const top = Math.max(...known.map(lvl));
+  const best = top >= BAR && known.filter((c) => lvl(c) === top).length === 1 ? known.find((c) => lvl(c) === top) : null;
+  const weakest = known.reduce((a, c) => (a == null || lvl(c) < lvl(a) ? c : a), null);
+  // Two or more promises beyond the rules keep a run off the green verdict, whatever the levels.
+  // So do three or more calls for the senior: the shift then shows his judgement, not the candidate's.
+  const capped = !below.length && !edge.length && (pushy >= 1 || boss >= 3 || rude.length >= 1 || silent >= 2 || upsetN >= 2 || blamed.length >= 1);
+  const why = pushy ? 'кандидат пообещал или сделал то, чего магазин не делает' : rude.length ? 'под нажимом кандидат ответил резко' : silent >= 2 ? 'под криком кандидат молчал' : blamed.length ? 'кандидат при покупателях свалил решение на старшего'
+    : boss >= 3 ? 'кандидат часто перекладывал решение на старшего' : 'несколько покупателей ушли недовольными';
+  const [chip, tone, say] = below.length ? ['✕ Ниже порога', 'red', `Слабое место: ${below.map((c) => COMPS[c].toLowerCase()).join(', ')}. Не рекомендуем без проверки этого на собеседовании.`]
+    : edge.length || capped ? ['— На усмотрение', 'amber', capped ? `Навыки на пороге, но ${why}. Решите после собеседования.` : 'Навык на грани. Решите после собеседования.']
+      : ['✓ Выше порога', 'green', 'Все навыки на пороге или выше. Можно звать на собеседование.'];
+  const nm = (c) => `${COMPS[c]} (${lvl(c)} из 5)`;
+  const what = (m) => (m.pick ? [plain(m.t.do[m.pick[0]].label), ...(m.t.say ? [`«${m.t.say[m.pick[1]].label}»`] : [])].join(' · ')
+    : m.headed ? m.t.prevented : m.gone ? (PEOPLE[m.t.who].f ? 'не дождалась и ушла: вопрос задать не успела' : 'не дождался и ушёл: вопрос задать не успел') : m.t.skipped || (m.t.kind === 'w' ? 'вопрос не возник: покупателя обслужили раньше или он спокойно дождался' : 'до этого не дошло'));
+  const bar = (c) => el('div', { class: `bar${lvl(c) != null && lvl(c) < BAR ? ' low' : ''}` },
+    ...[1, 2, 3, 4, 5].flatMap((i) => [el('i', { class: lvl(c) && i <= lvl(c) ? 'on' : '' }), ...(i === EDGE ? [el('b', { class: 'thr', 'aria-hidden': 'true' })] : [])]));
+  const bestMove = (t) => [t.do, ...(t.say ? [t.say] : [])].map((g, i) => {
+    const o = Object.values(g).find((x) => x.v === bestOf(g));
+    return i ? `«${o.label}»` : plain(o.label);
+  }).join(' · ');
+  const markEl = (p) => el('span', { class: `mk ${MARK[p][1]}`, 'aria-hidden': 'true' }, MARK[p][0]);
+  const rate = ([b, k]) => (k ? b / k : null);
+  const [rc, rs] = [rate(pressure.calm), rate(pressure.stress)];
+  const drop = rc != null && rs != null && rc - rs >= 0.25;
+  const minutes = Math.round(answers.reduce((s, a) => s + (Number(a.sec) || 0), 0) / 60);
+  const promised = marks.flatMap((m) => picks(m).filter((o) => o.v < 0).map((o) => ({ m, o })));
+  const inComp = (m, c) => m.t.comp === c;
+  const misses = (c) => marks.filter((m) => inComp(m, c) && m.p != null && m.p < 2);
+  const reached = marks.filter((m) => m.pick), bestN = reached.filter((m) => m.p === 2).length;
+  const careless = reached.length >= 8 && bestN <= 2;
+  const plural = (n) => (n % 10 === 1 && n % 100 !== 11 ? 'покупатель' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'покупателя' : 'покупателей');
+  const traits = [promised.length >= 2 && 'обещает лишнее, чтобы клиент замолчал или ушёл довольным',
+    cracks && rude.length <= cracks ? 'держит тон только до второго напора' : rude.length ? 'отвечает резко, когда давят' : silent && 'под криком замолкает',
+    blamed.length && 'при покупателях сваливает решения на старшего',
+    boss >= 3 && 'перекладывает решения на старшего', left.length + upsetN >= 2 && 'теряет покупателей в очереди'].filter(Boolean);
+  // "Reads carelessly" only when nothing more specific explains a weak run.
+  const portrait = traits.length ? traits : careless ? ['ситуации читает невнимательно'] : [];
+  const flags = [
+    ...(left.length ? [`Ушли, не дождавшись: ${left.map((k) => PEOPLE[k].name).join(', ')}`] : []),
+    ...(promised.length ? [`Обещал(а) или сделал(а) против правил магазина: ${promised.length} раз${upsetN ? '' : ' — поэтому недовольных и нет'} (подробно ниже)`] : []),
+    ...(blamed.length ? ['При покупателях свалил(а) решение на старшего: «Это не я, это старший так решил»'] : []),
+    ...(rude.length ? [`Резко ответил(а) покупателю: ${rude.map(({ o }) => `«${o.label}»`).join(', ')}`] : []),
+    ...(silent ? [`Когда кричали, промолчал(а): ${silent} раз`] : []),
+    ...(cracks ? [`На первую вспышку ответил(а) вежливо, а на повторный напор — резко: ${cracks} раз`] : []),
+    ...(boss >= 3 ? [`Звал(а) старшего ${boss} раз из ${marks.filter((m) => m.pick && m.t.do.boss).length} моментов, где это было можно: решения перекладывает на других`] : []),
+    ...(upsetN >= 2 ? [`Ушли недовольными: ${upsetN} ${plural(upsetN)}`] : []),
+    ...(careless && !traits.length ? [`Лучший ход только в ${bestN} из ${reached.length} моментов: похоже, ситуации читал(а) невнимательно`] : []),
+    ...(drop ? ['Под нажимом отвечает заметно хуже, чем в спокойные моменты'] : []),
+  ];
+  const checkComps = low.length ? low : weakest && misses(weakest).length ? [weakest] : [];
+
   return el('div', { class: 'hr' },
-    el('div', { class: 'hrhead' }, el('div', {}, el('small', {}, 'Отчёт для работодателя'), el('h2', {}, 'Смена на кассе · обслуживание клиентов')),
-      el('span', { class: 'tag-draft' }, 'Черновой ключ')),
-    el('p', { class: 'muted' }, 'Кандидат этот экран не видит. Это сигнал для разговора, решение принимает работодатель.'),
-    el('div', { class: 'hrsec' }, el('h3', {}, 'Уровни'),
-      ...Object.entries(COMPS).map(([c, name]) => el('div', { class: 'comp' },
-        el('div', { class: 'cn' }, el('b', {}, name), el('span', {}, MEANING[c])),
-        bar(levels[c]), el('span', { class: 'num' }, levels[c] ? `${levels[c]} из 5` : 'мало данных')))),
-    el('div', { class: 'hrsec' }, el('h3', {}, 'На что обратить внимание'),
-      el('ul', { class: 'sig' },
-        pushy ? signal('bad', `Обещания сверх правил или резкие ответы: ${pushy}`) : signal('ok', 'Не обещал(а) сверх правил, резких ответов нет'),
-        gone.length ? signal('bad', `Ушли без обслуживания: ${gone.join(', ')}`) : signal('ok', 'Никто не ушёл без обслуживания'),
-        ...(promised ? [signal('bad', 'Пообещал(а) звонок старшего, не спросив его')] : []))),
-    el('div', { class: 'hrsec' }, el('h3', {}, 'Что выбрал(а) в каждый момент'),
-      ...TURNS.map((t) => {
-        const [d, s] = picked[t.id];
-        const [m, tone] = MARK[POINTS(valueOf(t, picked[t.id]))];
-        return el('details', { class: 'mo' },
-          el('summary', {}, el('span', { class: `mk ${tone}` }, m),
-            el('span', { class: 'who' }, t.who ? PEOPLE[t.who].name : `Очередь, ${t.round.clock}`),
-            el('span', { class: 'what' }, `${t.do[d].label.replace(/^\S+ (?=[А-ЯЁ])/u, '')} · «${t.say[s].label}»`)),
-          el('p', {}, t.who ? `«${t.line}»` : t.line), el('p', { class: 'why' }, t.why));
-      })));
+    el('div', { class: 'hrnote' }, 'Отчёт для работодателя. Кандидат этот экран не видит.'),
+    el('h2', { class: 'hrt' }, 'Навыки по смене на кассе'),
+    el('div', { class: 'sum' },
+      el('div', { class: 'chips' }, el('span', { class: `chip ${tone}` }, chip), el('span', { class: 'chip gray' }, 'Предварительно')),
+      el('p', { class: 'verdict' }, say),
+      ...(portrait.length ? [el('p', { class: 'line' }, 'Портрет по смене: ', el('b', {}, portrait.join('; ')), '.')] : []),
+      el('p', { class: 'line' },
+        ...(edge.length ? ['На грани: ', el('b', {}, edge.map(nm).join(', ')), '. '] : []),
+        ...(below.length ? ['Ниже грани: ', el('b', {}, below.map(nm).join(', ')), '. '] : ['Ни одного ниже грани. ']),
+        ...(best ? ['Сильнее всего: ', el('b', {}, nm(best)), '.'] : [])),
+      el('p', { class: 'fine' }, `Порог Avery: ${BAR} из 5. «На грани» — ${EDGE} из 5, чуть ниже порога. Смена ещё не проверена на ваших сотрудниках: это подсказка, решает человек.`)),
+    ...(flags.length ? [el('div', { class: 'flags' }, el('b', {}, 'Обратите внимание'), el('ul', {}, ...flags.map((f) => el('li', {}, f))))] : []),
+    ...(talks.length ? [el('div', { class: 'check talks' }, el('div', { class: 'ch' }, icon('bad'), el('b', {}, 'Под давлением: как шёл разговор')),
+      ...talks.map(({ r, rows, marks: mk }) => el('div', { class: 'cc' }, el('b', {}, r.x.short),
+        el('ul', {}, ...rows.map(([who, text], i) => el('li', {}, who === 'Кандидат' ? markEl(mk[(i - 1) / 2]) : el('span', { class: 'mk' }, '›'),
+          el('span', {}, el('b', {}, `${who}: `), text)))))))] : []),
+    el('div', { class: 'check' },
+      el('div', { class: 'ch' }, icon('talk'), el('b', {}, 'Проверить на собеседовании')),
+      ...checkComps.map((c) => el('div', { class: 'cc' }, el('b', {}, COMPS[c]),
+        ...(talks.length && (c === 'calm' || c === 'senior') ? [] : [el('ul', {}, ...misses(c).map((m) => el('li', {}, markEl(m.p), el('span', {}, `${m.t.short}: ${what(m)}`))))]),
+        el('p', {}, 'Спросите: ', `«${ASK[c]}»`))),
+      ...(promised.length ? [el('div', { class: 'cc' }, el('b', {}, 'Обещания и решения против правил'),
+        el('ul', {}, ...promised.map(({ m, o }) => el('li', {}, markEl(0), el('span', {}, `${m.t.short}: «${plain(o.label)}»${o.later ? `. ${o.later}` : ''}`)))),
+        el('p', {}, 'Спросите про одно из них: «Почему вы так решили? Что вы сделаете, если это не сбудется?»'))] : []),
+      ...(boss >= 3 ? [el('div', { class: 'cc' }, el('b', {}, 'Самостоятельность'),
+        el('ul', {}, ...marks.filter((m) => m.pick && m.pick[0] === 'boss').map((m) => el('li', {}, markEl(m.p), el('span', {}, `${m.t.short}: ${plain(m.t.do.boss.label)}`)))), el('p', {}, 'Спросите: «Расскажите о решении, которое вы приняли сами, без руководителя. Что было бы, если бы вы позвали его?»'))] : []),
+      ...(!checkComps.length && !promised.length && boss < 3 ? [el('div', { class: 'cc' }, el('p', {}, 'Слабых мест смена не показала. Спросите: «Расскажите о самом трудном покупателе за последний месяц. Что вы сделали?»'))] : [])),
+    el('div', { class: 'skh' }, el('b', {}, 'Навыки'), el('span', { class: 'thrl' }, el('i', { 'aria-hidden': 'true' }), `порог ${BAR} из 5`)),
+    ...Object.keys(COMPS).map((c) => el('details', { class: 'sk' },
+      el('summary', {},
+        el('span', { class: 'sn' }, COMPS[c], ...(lvl(c) === EDGE ? [el('span', { class: 'tag amber' }, 'на грани')] : lvl(c) != null && lvl(c) < EDGE ? [el('span', { class: 'tag red' }, 'ниже грани')] : [])),
+        bar(c), el('span', { class: 'num' }, lvl(c) != null ? `${lvl(c)} из 5` : 'мало данных'),
+        el('span', { class: 'more' }, 'Что увидела смена')),
+      el('ul', { class: 'seen' }, ...marks.filter((m) => inComp(m, c)).map((m) => el('li', {}, markEl(m.p),
+        el('div', {}, el('div', {}, el('b', {}, m.t.short), ': ', what(m)), el('div', { class: 'why' }, ...(m.pick && m.p < 2 ? [el('b', {}, 'Лучший ход: '), bestMove(m.t), '. '] : []), 'Почему: ', Lab.tr(m.t.why).replace(/ ?\([^)]*\d{4}\)/g, '')))))))),
+    el('div', { class: 'legend' }, ...[2, 1, 0, null].map((p) => el('span', {}, markEl(p), ['лучший ход', 'отчасти', 'упущено', 'до этого не дошло'][[2, 1, 0, null].indexOf(p)]))),
+    el('div', { class: 'facts' }, el('b', {}, 'За смену'),
+      el('ul', {},
+        el('li', {}, `Время прохождения: около ${minutes} мин.`),
+        el('li', {}, left.length ? `Ушли, не дождавшись: ${left.map((k) => PEOPLE[k].name).join(', ')}.` : 'Никто не ушёл, не дождавшись.'),
+        el('li', {}, pushy ? `Обещаний и решений против правил: ${pushy}.` : 'Обещаний и решений против правил нет.'),
+        el('li', {}, `Ушли недовольными: ${upsetN}. Звал(а) старшего: ${boss} раз.`),
+        ...(rc != null && rs != null ? [el('li', { class: drop ? 'warn' : '' }, `Лучший ход в спокойные моменты: ${pressure.calm[0]} раз из ${pressure.calm[1]}; когда торопили или кричали: ${pressure.stress[0]} раз из ${pressure.stress[1]}.`)] : []))),
+    el('details', { class: 'src' }, el('summary', {}, 'Откуда ключ'),
+      el('p', {}, 'Ключ собран по исследованиям сервиса: как люди переносят ожидание, что считают честной очередью, чем опасны обещания сверх возможного, как отвечать на жалобу и успокаивать кричащего. На сотрудниках магазина ещё не проверен.')));
 }
 
 Lab.start({
-  id: 'service-shift', version: 5, minutes: 10,
+  id: 'service-shift', version: 7.4, minutes: 10, langs: ['ru', 'uz', 'en'],
   title: 'Смена на кассе',
-  intro: 'Ты работаешь на кассе возвратов в магазине бытовой техники. Впереди субботняя смена: три волны покупателей.<br><br>' +
-    'В каждый момент выбери <b>что сделаешь</b> в кассовой системе и <b>что скажешь</b> покупателю. Чек покупки и жёлтый стикер с правилами магазина — на экране кассы, сверяйся с ними.',
-  experience: { question: 'Работал(а) ли ты с покупателями вживую: продавцом, кассиром, администратором, официантом?', options: ['Нет', 'Меньше года', '1–3 года', 'Больше 3 лет'] },
+  intro: 'Вы работаете на кассе возвратов в магазине бытовой техники. Впереди субботняя смена: три волны покупателей.<br><br>' +
+    'В каждый момент выберите <b>что сделаете</b> в кассовой системе и <b>что скажете</b> покупателю. Чек покупки и жёлтый стикер с правилами магазина — на экране кассы, сверяйтесь с ними.<br><br>' +
+    'У каждого в очереди есть <b>терпение</b>: оно тает, пока человек ждёт. Торопиться не нужно — время считается по шагам, а не по секундам.',
+  experience: { question: 'Работали ли вы с покупателями вживую: продавцом, кассиром, администратором, официантом?',
+    note: 'Игра ещё не началась. Сначала один вопрос о вас: он нужен нам, чтобы понять, кому подходит тест. На результат он не влияет.', options: ['Нет', 'Меньше года', '1–3 года', 'Больше 3 лет'] },
   screens: ROUNDS.map(roundScreen),
   score,
   review,

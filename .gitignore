@@ -3,6 +3,7 @@
 !.gitignore
 !index.html
 !service-shift.html
+!service-shift.i18n.js
 !img/
 !img/*.jpg
 !common.js
