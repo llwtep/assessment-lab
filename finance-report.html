@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Отчёт за ноябрь</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="finance-report/finance-report.css">
+<style>
+  /* While the test is played, it has its own buttons: the shell's «Дальше» and progress wait for the end. */
+  body.playing .primary, body.playing .progress { display: none; }
+  .lab-clock { margin: 0 0 8px; font-size: 13px; color: #64748b; text-align: right; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<main></main>
+<script src="finance-report/finance-report.js"></script>
+<script src="common.js"></script>
+<script type="module">
+// «Отчёт за ноябрь» as in the ScreeningAgent repo (build-finance.mjs copies the engine and the screen, lab-game.js plays it).
+import { FINANCE_REPORT_META as meta, financeReportEngine as engine, financeReportTeller as teller } from './finance-report/engine.js';
+import { moduleGame } from './lab-game.js';
+
+const { screen, score } = moduleGame({ meta, engine, teller, look: window.AveryModules['finance-report'] });
+
+Lab.start({
+  id: meta.id, version: meta.version, minutes: meta.minutes, langs: ['ru'],
+  title: 'Отчёт за ноябрь',
+  intro: 'Вы бухгалтер той же фирмы. Утро 1 декабря: нужно разобрать расходы за ноябрь в две картины, бухгалтерский отчёт и движение денег, и сделать прогноз на декабрь.<br><br>Сначала будет один пробный шаг. Удобнее с компьютера, но можно и с телефона.',
+  experience: { question: 'Работали ли вы бухгалтером или финансистом: сверяли банк с учётом, делали отчёты, закрывали месяц?',
+    note: 'Игра ещё не началась. Сначала один вопрос о вас: он нужен нам, чтобы понять, кому подходит тест. На результат он не влияет.',
+    options: ['Нет', 'Учусь этому', 'Меньше 2 лет', '2–5 лет', 'Больше 5 лет'] },
+  screens: [screen],
+  score,
+});
+</script>
+</body>
+</html>

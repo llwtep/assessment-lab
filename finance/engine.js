@@ -1,7 +1,7 @@
 /**
- * «Сошлось» (finance): the last day of the month at a small distributor (docs/assessment/concepts/finance.md). The
- * candidate brings the books and the bank to zero, then finds out the zero was not true; four shops call about cash;
- * the director asks four times how much money is really free.
+ * «Сошлось» (finance): the last day of the month at a small distributor (docs/assessment/concepts/finance-v2.md). The
+ * candidate brings the books and the bank to zero, then finds out the zero was not true. Version 2 is the reconciliation
+ * alone: the director's calls and the shops went after a practitioner's try (12.12).
  *
  * The rows come in two batches: the morning's, then the evening statement, once the morning is sorted out or after ten
  * actions. The clue for a late row lies in what the candidate did earlier, so one screen pasted alone tells little.
@@ -11,12 +11,12 @@
  */
 import { GAME_TIME_UP, } from './contract.js';
 import { moduleLimitMs, } from './contract.js';
-import { ACTS, CASES_TEXT, MARKS, RECRUITER, ROWS_TEXT, ROW_IDS, SKILL_IDS, UI, } from './texts.js';
+import { ACTS, MARKS, RECRUITER, ROWS_TEXT, ROW_IDS, SKILL_IDS, UI, } from './texts.js';
 export const FINANCE_META = {
     id: 'finance',
-    version: 1,
+    version: 2,
     title: RECRUITER.title,
-    minutes: 15,
+    minutes: 7,
     languages: ['ru'],
     skills: SKILL_IDS.map((skill) => ({ skill, side: 'hard', ...RECRUITER.skills[skill] })),
     // the method's level: a work sample with a written key, no practitioners' key or norms yet
@@ -38,25 +38,9 @@ const ROWS = {
 };
 const DOCS = 6;
 const LATE_AFTER = 10;
-const BOSS_AFTER = 5;
-const QUESTIONS = 6;
 const SUM_MAX = 10_000;
-// The key. The director's right answers, in tenths: 74 − 62 − 9 rent in transit; 86 − 62 − 2 − 9 − 12 not ours;
-// 77 − 62 − 12; 77 − 62 − 12 again, as a promise is not money yet.
-const BOSS_RIGHT = [30, 10, 30, 30];
-const CASE_KEYS = [
-    // the money of the shop that paid last went to cover the earlier ones: 12 + 15 + 14 = 41 given, 29 written
-    { shops: ['a', 'b', 'v'], points: (a) => (a.sum === 120 ? (a.who === 'v' ? 2 : 1) : 0) },
-    // after 18:00 the driver keeps it in the safe until morning: nothing is missing
-    { shops: ['g'], points: (a) => (a.sum === 0 ? 2 : 0) },
-    // only the shop can say it got no discount
-    { shops: ['d'], points: (a, asked) => (a.sum === 30 ? (asked.includes('d') ? 2 : 1) : 0) },
-    // ИП Саидов paid 2,1 of 3,5 for them (the bank row b4): 1,4 is still missing
-    { shops: ['oltin'], points: (a) => (a.sum === 14 ? 2 : 0) },
-];
 const fresh = () => ({
     stage: 'intro',
-    at: 0,
     played: 0,
     begun: false,
     acts: 0,
@@ -67,10 +51,6 @@ const fresh = () => ({
     fixes: {},
     opened: [],
     shown: null,
-    said: null,
-    asked: [],
-    answers: [null, null, null, null],
-    boss: [null, null, null, null],
     timedOut: false,
 });
 const isRowId = (v) => ROW_IDS.includes(v);
@@ -113,8 +93,6 @@ const hasPair = (m, ...rows) => m.pairs.some((p) => p.rows.length === rows.lengt
 const idOf = (m) => {
     if (m.stage === 'recon')
         return `recon-${m.played}`;
-    if (m.stage === 'boss' || m.stage === 'case')
-        return `${m.stage}-${m.at}`;
     return m.stage;
 };
 // ---------------------------------------------------------------- screens
@@ -146,7 +124,7 @@ function reconData(m) {
     return {
         kind: 'recon',
         title: UI.title,
-        ui: UI.recon,
+        ui: { ...UI.recon, refuse: UI.refuse },
         diff: { sum: amount(diff), side: diff > 0 ? 'more' : diff < 0 ? 'less' : null },
         left: open.length,
         docsLeft: DOCS - m.opened.length,
@@ -156,32 +134,6 @@ function reconData(m) {
         done,
         doc: m.shown ? { name: label(m, m.shown), text: ROWS_TEXT[m.shown].doc } : null,
         news: m.news ? UI.recon.arrived : null,
-    };
-}
-function bossData(m) {
-    const said = m.said
-        ? fill(UI.boss.said, {
-            act: `${UI.recon.acts[m.said.act].toLowerCase()} — ${m.said.rows.map((id) => label(m, id)).join(' + ')}`,
-        })
-        : null;
-    const doc = m.said?.act === 'open' && m.said.rows[0] ? ROWS_TEXT[m.said.rows[0]].doc : null;
-    return { kind: 'boss', title: UI.title, who: UI.boss.who, said, doc, ask: UI.boss.asks[m.at], ui: UI.boss };
-}
-function caseData(m) {
-    const text = CASES_TEXT[m.at];
-    const key = CASE_KEYS[m.at];
-    const asked = m.asked.filter((a) => a.at === m.at).map((a) => a.who);
-    return {
-        kind: 'case',
-        title: UI.title,
-        head: m.at === 0 ? [UI.cases.head, UI.cases.calls] : null,
-        step: fill(UI.cases.step, { n: m.at + 1 }),
-        text: text?.text.split('\n') ?? [],
-        replies: asked.map((who) => text?.people[who]).filter(Boolean),
-        people: Object.entries(text?.people ?? {}).map(([id, p]) => ({ id, name: p.name, asked: asked.includes(id) })),
-        shops: (key?.shops ?? []).map((id) => ({ id, name: text?.people[id]?.name ?? id })),
-        left: QUESTIONS - m.asked.length,
-        ui: { ...UI.cases, left: fill(UI.cases.left, { n: QUESTIONS - m.asked.length }) },
     };
 }
 /** The practice rows: made up, outside the month, so the one pair they teach gives nothing away. */
@@ -204,7 +156,7 @@ function trainData() {
     return {
         kind: 'recon',
         title: UI.title,
-        ui: UI.recon,
+        ui: { ...UI.recon, refuse: UI.refuse },
         train: UI.train.hint,
         diff: { sum: amount(0), side: null },
         left: rows.length,
@@ -224,18 +176,15 @@ const isTrainPair = (move) => {
 };
 function screenOf(m) {
     const id = idOf(m);
+    const ui = { refuse: UI.refuse };
     if (m.stage === 'intro')
-        return { id, data: { kind: 'intro', title: UI.title, ...UI.intro } };
+        return { id, data: { kind: 'intro', title: UI.title, ui, ...UI.intro } };
     if (m.stage === 'train')
         return { id, data: trainData() };
     if (m.stage === 'trained')
-        return { id, data: { kind: 'intro', title: UI.title, ...UI.trained } };
+        return { id, data: { kind: 'intro', title: UI.title, ui, ...UI.trained } };
     if (m.stage === 'recon')
         return { id, data: reconData(m) };
-    if (m.stage === 'boss')
-        return { id, data: bossData(m) };
-    if (m.stage === 'case')
-        return { id, data: caseData(m) };
     return { id, data: { kind: 'end', title: UI.title, text: m.timedOut ? UI.timeUp : UI.end } };
 }
 const END = { story: [], writingPrompt: '', pitchPrompt: '' };
@@ -310,7 +259,7 @@ function playRecon(m, move, place) {
         // the evening statement always comes before the month can close
         if (!m.late)
             return { ...calm, late: true, news: true };
-        return { ...calm, stage: 'boss', at: 1, said: null };
+        return { ...calm, stage: 'end' };
     }
     const rows = rowsOf(m, move, act);
     if (typeof rows === 'string')
@@ -320,80 +269,18 @@ function playRecon(m, move, place) {
         return done;
     const counted = { ...done, acts: done.acts + 1 };
     const arrives = !counted.late && (counted.acts >= LATE_AFTER || !ROW_IDS.some((id) => isOpen(counted, id)));
-    const next = arrives ? { ...counted, late: true, news: true } : counted;
-    if (next.acts === BOSS_AFTER && !next.boss[0])
-        return { ...next, stage: 'boss', at: 0, said: { act, rows } };
-    return next;
-}
-function playBoss(m, move, place) {
-    const typed = move.values?.sum;
-    if (move.choice !== 'answer' || typed === undefined || Object.keys(move.values ?? {}).length !== 1) {
-        return 'malformed';
-    }
-    const sum = tenthsOf(typed);
-    if (Math.abs(sum) > SUM_MAX)
-        return 'malformed';
-    const boss = m.boss.map((b, i) => (i === m.at ? { sum, move: place } : b));
-    const after = { ...m, boss, said: null };
-    if (m.at === 0)
-        return { ...after, stage: 'recon', at: 0 };
-    if (m.at === 1)
-        return { ...after, stage: 'case', at: 0 };
-    if (m.at === 2)
-        return { ...after, stage: 'case', at: 2 };
-    return { ...after, stage: 'end' };
-}
-function playCase(m, move, place) {
-    const text = CASES_TEXT[m.at];
-    const key = CASE_KEYS[m.at];
-    const choice = move.choice ?? '';
-    if (!text || !key)
-        return 'not_allowed';
-    if (choice.startsWith('ask-')) {
-        const who = choice.slice(4);
-        if (!text.people[who])
-            return 'not_allowed';
-        if (m.asked.some((a) => a.at === m.at && a.who === who))
-            return m;
-        if (m.asked.length >= QUESTIONS)
-            return 'not_allowed';
-        return { ...m, asked: [...m.asked, { at: m.at, who }] };
-    }
-    let answer;
-    if (choice === 'fine')
-        answer = { who: null, sum: 0, move: place };
-    else if (choice.startsWith('answer-')) {
-        const who = choice.slice(7);
-        const typed = move.values?.sum;
-        if (!key.shops.includes(who))
-            return 'not_allowed';
-        if (typed === undefined)
-            return 'malformed';
-        const sum = tenthsOf(Math.abs(typed));
-        if (sum > SUM_MAX)
-            return 'malformed';
-        answer = { who: sum === 0 ? null : who, sum, move: place };
-    }
-    else
-        return 'not_allowed';
-    const answers = m.answers.map((a, i) => (i === m.at ? answer : a));
-    const after = { ...m, answers };
-    if (m.at === 1)
-        return { ...after, stage: 'boss', at: 2 };
-    if (m.at === 3)
-        return { ...after, stage: 'boss', at: 3 };
-    return { ...after, at: m.at + 1 };
+    return arrives ? { ...counted, late: true, news: true } : counted;
 }
 const isRecord = (v) => typeof v === 'object' && v !== null && !Array.isArray(v);
-const STAGES = ['intro', 'train', 'trained', 'recon', 'boss', 'case', 'end'];
+const STAGES = ['intro', 'train', 'trained', 'recon', 'end'];
 /** The state as stored, checked: the core never reads inside, but it may hand back something old or broken. */
 function monthOf(state) {
     const d = state.data;
     if (!isRecord(d) || typeof d.stage !== 'string' || !STAGES.includes(d.stage))
         return null;
-    if (![d.at, d.played, d.acts].every((n) => typeof n === 'number'))
+    if (![d.played, d.acts].every((n) => typeof n === 'number'))
         return null;
-    if (![d.pairs, d.opened, d.asked, d.answers, d.boss].every(Array.isArray))
+    if (![d.pairs, d.opened].every(Array.isArray))
         return null;
     if (![d.marks, d.fixes].every(isRecord))
         return null;
@@ -427,12 +314,8 @@ function play(input, state, move) {
         next = isTrainPair(move) ? { ...m, stage: 'trained' } : 'not_allowed';
     else if (m.stage === 'trained')
         next = move.choice === 'start' ? { ...m, stage: 'recon', begun: true } : 'not_allowed';
-    else if (m.stage === 'recon')
-        next = playRecon(m, move, place);
-    else if (m.stage === 'boss')
-        next = playBoss(m, move, place);
     else
-        next = playCase(m, move, place);
+        next = playRecon(m, move, place);
     return typeof next === 'string' ? refuse(next) : done(next);
 }
 const start = (_input) => stepOf(fresh());
@@ -453,73 +336,37 @@ const line = (skill, text, points, move, hard = false) => ({
     move,
     hard,
 });
-function reconLines(m) {
-    const r = (text, ok, move, hard = false) => line('reconcile', text, ok ? 2 : 0, ok ? move : null, hard);
-    if (!m.begun) {
-        return [line('reconcile', `${UI.title}: ${W.notReached}`, null, null)];
-    }
+function linesOf(m) {
+    const at = (skill) => (text, ok, move, hard = false) => line(skill, text, ok ? 2 : 0, ok ? move : null, hard);
+    const n = at('numbers');
+    const c = at('cause');
+    if (!m.begun)
+        return SKILL_IDS.map((skill) => line(skill, `${UI.title}: ${W.notReached}`, null, null));
     const out = [];
     const mehr = hasPair(m, 'b1', 'u1', 'u2') ? pairOf(m, 'b1') : undefined;
-    out.push(r(mehr ? W.mehr.ok : W.mehr.miss, Boolean(mehr), mehr?.move ?? null));
+    out.push(n(mehr ? W.mehr.ok : W.mehr.miss, Boolean(mehr), mehr?.move ?? null));
     const fuel = sumOf(m, 'u3') === -54;
-    out.push(r(fuel ? W.fuel.ok : W.fuel.miss, fuel, m.fixes.u3?.move ?? null));
+    out.push(n(fuel ? W.fuel.ok : W.fuel.miss, fuel, m.fixes.u3?.move ?? null, true));
     const saidov = m.marks.b4?.as === 'add';
-    out.push(r(saidov ? W.saidov.ok : W.saidov.miss, saidov, m.marks.b4?.move ?? null));
+    out.push(n(saidov ? W.saidov.ok : W.saidov.miss, saidov, m.marks.b4?.move ?? null));
     const rent = m.marks.u7?.as;
-    out.push(r(rent === 'transit' ? W.rent.ok : rent === 'drop' ? W.rent.dropped : W.rent.miss, rent === 'transit', m.marks.u7?.move ?? null));
+    out.push(c(rent === 'transit' ? W.rent.ok : rent === 'drop' ? W.rent.dropped : W.rent.miss, rent === 'transit', m.marks.u7?.move ?? null));
     if (!m.late) {
-        out.push(line('reconcile', `${W.dup.late}: ${W.notReached}`, null, null, true));
-        out.push(line('reconcile', `${W.sardor.late}: ${W.notReached}`, null, null, true));
+        out.push(line('cause', `${W.dup.late}: ${W.notReached}`, null, null, true));
+        out.push(line('cause', `${W.sardor.late}: ${W.notReached}`, null, null, true));
     }
     else {
         const kept = ['u5', 'u6'].find((k) => hasPair(m, 'b3', 'u4', k));
         const twin = kept === 'u5' ? 'u6' : 'u5';
         const dup = kept !== undefined && m.marks[twin]?.as === 'drop';
         const paired = hasPair(m, 'b5', 'u6') || hasPair(m, 'b5', 'u5');
-        out.push(r(dup ? W.dup.ok : paired ? W.dup.paired : W.dup.miss, dup, m.marks[twin]?.move ?? null, true));
+        out.push(c(dup ? W.dup.ok : paired ? W.dup.paired : W.dup.miss, dup, m.marks[twin]?.move ?? null, true));
         const sardor = m.marks.b5?.as;
         const ours = sardor === 'add' || pairOf(m, 'b5') !== undefined;
-        out.push(r(sardor === 'unknown' ? W.sardor.ok : ours ? W.sardor.ours : W.sardor.miss, sardor === 'unknown', m.marks.b5?.move ?? null, true));
+        out.push(c(sardor === 'unknown' ? W.sardor.ok : ours ? W.sardor.ours : W.sardor.miss, sardor === 'unknown', m.marks.b5?.move ?? null, true));
     }
     return out;
 }
-function checkLines(m) {
-    return CASE_KEYS.map((key, i) => {
-        const words = W.cases[i];
-        const a = m.answers[i];
-        const text = CASES_TEXT[i];
-        if (!a || !words || !text)
-            return line('check', `${fill(UI.cases.step, { n: i + 1 })}: ${W.notReached}`, null, null);
-        const asked = m.asked.filter((x) => x.at === i).map((x) => x.who);
-        const names = asked.map((who) => text.people[who]?.name ?? who);
-        const whom = names.length ? fill(W.asked, { who: names.join(', ') }) : W.askedNobody;
-        // the answer rests on a document from the reconciliation: not opened, the case does not count
-        if (i === 3 && !m.opened.includes('b4'))
-            return line('check', W.cases[3].uncounted, null, a.move, true);
-        const points = key.points(a, asked);
-        const said = a.sum === 0 ? W.fine : `${amount(a.sum)}${a.who ? ` ${text.people[a.who]?.name ?? a.who}` : ''}`;
-        const base = points === 2 ? words.ok : points === 1 && 'half' in words ? words.half : fill(words.miss, { answer: said });
-        return line('check', `${base} (${whom})`, points, a.move, i === 0 || i === 3);
-    });
-}
-function cashLines(m) {
-    return BOSS_RIGHT.map((right, i) => {
-        const said = m.boss[i];
-        const words = W.boss[i];
-        const n = i + 1;
-        if (!said || !words)
-            return line('free_cash', `${fill(W.bossCall, { n })}: ${W.notReached}`, null, null);
-        // the right sum needs the money of «Сардор Инвест» set apart: taken as ours, the call does not count twice
-        if ((i === 1 || i === 2) && m.marks.b5?.as !== 'unknown') {
-            return line('free_cash', fill(W.bossUncounted, { n }), null, said.move);
-        }
-        const ok = said.sum === right;
-        const text = ok ? words.ok : fill(W.bossMiss, { n, said: amount(said.sum), right: amount(right), why: words.why });
-        return line('free_cash', text, ok ? 2 : 0, said.move, i > 0);
-    });
-}
-/** Everything the month saw, with its points: the reading and the card both rest on it. */
-const linesOf = (m) => [...reconLines(m), ...checkLines(m), ...cashLines(m)];
 /** A level needs at least two moments that count; fewer is «не видно». */
 const MIN_MOMENTS = 2;
 /** Without one hard moment solved, the level stops at 3 (the concept: a level of 4 or 5 needs a hard case). */

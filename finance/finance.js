@@ -1,6 +1,6 @@
 // «Сошлось»'s drawing script (shared/src/services/assessment/README.md, «The drawing script»). The page that plays a
 // module hands it each screen the engine made, already in the candidate's language; this script draws the bank and the
-// books, the director's call and the shops' calls, and hands one move back through `ctx.move`. It asks nothing of the
+// books, and hands one move back through `ctx.move`. It asks nothing of the
 // network, stores nothing and goes nowhere. It knows no answer: the key stays in the engine, on the server.
 //
 // The candidate picks rows, then an action under the list. Everything is a button or a field, so it works by tap, by
@@ -19,10 +19,8 @@
   const tenths = (v) => (Math.abs(v) / 10).toFixed(1).replace(".", ",");
 
   // What the candidate has picked on the screen now; a taken move clears it, a refused move keeps it.
-  let shown = "";
   let picked = new Set();
   let fixing = false;
-  let whose = null;
 
   const note = (ctx) => (ctx.note ? `<p class="mc-note" role="alert">${esc(ctx.note)}</p>` : "");
   const head = (d) => `<p class="mc-title">${esc(d.title)}</p>`;
@@ -172,99 +170,6 @@
     });
   }
 
-  // ---------------------------------------------------------------- the director and the shops
-
-  function sumField(label) {
-    return (
-      `<label class="mc-field"><span>${esc(label)}</span>` +
-      `<input type="text" inputmode="decimal" autocomplete="off"></label>`
-    );
-  }
-
-  function drawBoss(el, d, ctx) {
-    el.innerHTML =
-      `<div class="mc">${head(d)}` +
-      (d.said ? `<p class="mc-said">${esc(d.said)}</p>` : "") +
-      (d.doc ? `<aside class="mc-doc"><p>${esc(d.doc)}</p></aside>` : "") +
-      `<section class="mc-call"><p class="mc-who">${esc(d.who)}</p><p class="mc-ask">${esc(d.ask)}</p>` +
-      note(ctx) +
-      sumField(d.ui.field) +
-      `<button type="button" class="mc-act is-main mc-send" disabled>${esc(d.ui.send)}</button></section></div>`;
-    const input = el.querySelector(".mc-field input");
-    const go = el.querySelector(".mc-send");
-    const value = () => numberOf(input.value);
-    input.addEventListener("input", () => {
-      go.disabled = value() === null;
-    });
-    const send = () => {
-      if (value() !== null && !ctx.busy()) ctx.move("answer", { values: { sum: value() } });
-    };
-    go.addEventListener("click", send);
-    input.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") send();
-    });
-    input.focus();
-  }
-
-  function drawCase(el, d, ctx) {
-    if (d.shops.length === 1) whose = d.shops[0].id;
-    const people = d.people
-      .map(
-        (p) =>
-          `<button type="button" class="mc-person" data-id="${esc(p.id)}"${p.asked || d.left === 0 ? " disabled" : ""}>` +
-          `${esc(p.name)}</button>`,
-      )
-      .join("");
-    const replies = d.replies.map((r) => `<li><b>${esc(r.name)}:</b> ${esc(r.says)}</li>`).join("");
-    const shops =
-      d.shops.length > 1
-        ? `<fieldset class="mc-whose"><legend>${esc(d.ui.whose)}</legend>` +
-          d.shops
-            .map(
-              (s) =>
-                `<button type="button" class="mc-chip" data-id="${esc(s.id)}" aria-pressed="${whose === s.id}">${esc(s.name)}</button>`,
-            )
-            .join("") +
-          `</fieldset>`
-        : "";
-    el.innerHTML =
-      `<div class="mc">${head(d)}` +
-      (d.head ? d.head.map((p) => `<p class="mc-lead">${esc(p)}</p>`).join("") : "") +
-      `<section class="mc-call"><p class="mc-who">${esc(d.step)}</p>` +
-      d.text.map((t) => `<p class="mc-ask">${esc(t)}</p>`).join("") +
-      (replies ? `<ul class="mc-replies">${replies}</ul>` : "") +
-      `<p class="mc-meta">${esc(d.ui.ask)} · ${esc(d.ui.left)}</p><div class="mc-people">${people}</div></section>` +
-      `<section class="mc-answer"><p class="mc-q">${esc(d.ui.question)}</p>` +
-      note(ctx) +
-      shops +
-      sumField(d.ui.sum) +
-      `<button type="button" class="mc-act is-main mc-send" disabled>${esc(d.ui.send)}</button>` +
-      `<button type="button" class="mc-act mc-fine">${esc(d.ui.fine)}</button></section></div>`;
-
-    const input = el.querySelector(".mc-field input");
-    const go = el.querySelector(".mc-send");
-    const value = () => numberOf(input.value);
-    const ready = () => {
-      go.disabled = value() === null || !whose;
-    };
-    input.addEventListener("input", ready);
-    ready();
-    wire(el, ".mc-person", (b) => {
-      if (!ctx.busy()) ctx.move(`ask-${b.dataset.id}`);
-    });
-    wire(el, ".mc-chip", (b) => {
-      whose = b.dataset.id;
-      el.querySelectorAll(".mc-chip").forEach((c) => c.setAttribute("aria-pressed", String(c === b)));
-      ready();
-    });
-    go.addEventListener("click", () => {
-      if (!go.disabled && !ctx.busy()) ctx.move(`answer-${whose}`, { values: { sum: value() } });
-    });
-    wire(el, ".mc-fine", () => {
-      if (!ctx.busy()) ctx.move("fine");
-    });
-  }
-
   function drawIntro(el, d, ctx) {
     el.innerHTML =
       `<div class="mc mc-intro"><h2>${esc(d.title)}</h2><p class="mc-lead">${esc(d.lead)}</p>` +
@@ -277,24 +182,14 @@
   }
 
   function draw(el, d, ctx) {
-    // a new case starts with nobody named yet
-    const key = d.kind === "case" ? d.step : "";
-    if (key !== shown) {
-      shown = key;
-      whose = null;
-    }
     if (d.kind === "intro") return drawIntro(el, d, ctx);
     if (d.kind === "recon") return drawRecon(el, d, ctx);
-    if (d.kind === "boss") return drawBoss(el, d, ctx);
-    if (d.kind === "case") return drawCase(el, d, ctx);
     el.innerHTML = `<div class="mc mc-intro"><h2>${esc(d.title)}</h2><p class="mc-lead">${esc(d.text)}</p></div>`;
   }
 
   function reset() {
-    shown = "";
     picked = new Set();
     fixing = false;
-    whose = null;
   }
 
   window.AveryModules = window.AveryModules || {};

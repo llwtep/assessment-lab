@@ -7,6 +7,10 @@
 !finance.html
 !finance/
 !finance/*
+!finance-report.html
+!finance-report/
+!finance-report/*
+!lab-game.js
 !img/
 !img/*.jpg
 !common.js
