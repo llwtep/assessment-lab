@@ -3,8 +3,9 @@
 // manager's lines go into the result with the shell's feedback; the tester never sees them.
 const TIME_UP = 'time_up';
 
-/** One shell screen that holds the whole game, and the score the shell stores with the result. */
-export function moduleGame({ meta, engine, teller, look }) {
+/** One shell screen that holds the whole game, and the score the shell stores with the result. `skipEnd`: go straight on
+ * to the feedback, for a module whose last screen says there is nothing more to do. */
+export function moduleGame({ meta, engine, teller, look, skipEnd = false }) {
   const limit = meta.minutes * 60_000;
   const input = { gameId: meta.id, version: meta.version, language: 'ru', seed: 1 };
 
@@ -16,6 +17,7 @@ export function moduleGame({ meta, engine, teller, look }) {
       const clock = Lab.el('p', { class: 'lab-clock' });
       const box = Lab.el('div');
       body.append(clock, box);
+      input.language = Lab.lang();
       const t0 = Date.now();
       const moves = [];
       let step = engine.start(input);
@@ -35,6 +37,7 @@ export function moduleGame({ meta, engine, teller, look }) {
         clock.textContent = '';
         document.body.classList.remove('playing');
         answer({ moves });
+        if (skipEnd) document.querySelector('.primary').click();
       };
       const timeUp = () => {
         if (step.end) return;
@@ -46,7 +49,7 @@ export function moduleGame({ meta, engine, teller, look }) {
         if (step.end) return false;
         const atMs = Date.now() - t0;
         if (atMs >= limit) return timeUp(), false;
-        const next = take({ screenId: step.screen.id, choice, ...(extra || {}), atMs });
+        const next = take({ screenId: step.screen.id, ...(choice ? { choice } : {}), ...(extra || {}), atMs });
         if (!next.ok) return show(refused()), false;
         look.moved(choice, step.screen.data);
         show();
@@ -56,7 +59,7 @@ export function moduleGame({ meta, engine, teller, look }) {
       const tick = () => {
         const left = Math.max(0, limit - (Date.now() - t0));
         const s = Math.ceil(left / 1000);
-        clock.textContent = `Осталось ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+        clock.textContent = Lab.tr(`Осталось ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`);
         if (left === 0) timeUp();
       };
       timer = setInterval(tick, 1000);
@@ -69,7 +72,7 @@ export function moduleGame({ meta, engine, teller, look }) {
     const moves = (answers[0] && answers[0].a && answers[0].a.moves) || [];
     return {
       levels: Object.fromEntries(engine.read(input, moves).skills.map((s) => [s.skill, s.level])),
-      card: teller(input, moves),
+      card: teller({ ...input, language: 'ru' }, moves), // read by the author, whatever the tester's language
     };
   };
 

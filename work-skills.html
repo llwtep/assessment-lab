@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Рабочие навыки</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="work-skills/work-skills.css">
+<style>
+  /* While the test is played, it has its own buttons and fills the page. */
+  body.playing .primary, body.playing .progress { display: none; }
+  body.playing { background: #f3f5f7; }
+  body.playing main { max-width: none; padding: 0; }
+  .lab-clock { margin: 0; padding: 6px 16px; background: #fff; font-size: 14px; color: #566270; text-align: right; font-variant-numeric: tabular-nums; }
+  .lab-clock:empty { display: none; }
+  /* The shell styles every button and heading; the test's own look goes first. */
+  .ws h2 { margin-top: 0; }
+  .ws .ws-option, .ws .ws-mark { margin: 0; }
+  .ws .ws-mark, .ws .ws-next { text-align: center; }
+</style>
+</head>
+<body>
+<main></main>
+<script src="work-skills/work-skills.js"></script>
+<script src="service-shift.i18n.js"></script>
+<script src="common.js"></script>
+<script type="module">
+// «Рабочие навыки» as in the ScreeningAgent repo (build-finance.mjs copies the engine and the screen, lab-game.js plays it).
+import { WORK_SKILLS_META as meta, workSkillsEngine as engine, workSkillsTeller as teller } from './work-skills/engine.js';
+import { moduleGame } from './lab-game.js';
+
+const intro = 'Короткая проверка для тех, кто работает на складе, производстве, в магазине или доставке. Три части: работа по инструкции, сверка и безопасность. Опыт не нужен.<br><br>В конце шесть вопросов о самом тесте: ваш отзыв очень поможет.';
+const question = 'Работали ли вы на складе, производстве, в магазине или доставке?';
+// The shell's own words are translated in service-shift.i18n.js; these are this page's. Not signed by a native reader yet.
+Object.assign(window.I18N.uz, {
+  'Рабочие навыки': "Ish ko'nikmalari",
+  [intro]: "Omborda, ishlab chiqarishda, do'konda yoki yetkazib berishda ishlaydiganlar uchun qisqa test. Uch qism: ko'rsatma bo'yicha ishlash, solishtirish va xavfsizlik. Tajriba shart emas.<br><br>Oxirida testning o'zi haqida oltita savol bor: fikringiz juda foydali bo'ladi.",
+  [question]: "Omborda, ishlab chiqarishda, do'konda yoki yetkazib berishda ishlaganmisiz?",
+  'Осталось {0}': 'Qoldi {0}',
+});
+Object.assign(window.I18N.en, {
+  'Рабочие навыки': 'Work skills',
+  [intro]: 'A short check for people who work in a warehouse, in production, in a shop or in delivery. Three parts: working by the rules, checking and safety. No experience needed.<br><br>At the end there are six questions about the test itself: your feedback helps a lot.',
+  [question]: 'Have you worked in a warehouse, in production, in a shop or in delivery?',
+  'Осталось {0}': '{0} left',
+});
+
+const { screen, score } = moduleGame({ meta, engine, teller, look: window.AveryModules['work-skills'], skipEnd: true });
+
+Lab.start({
+  id: meta.id, version: meta.version, minutes: 10, langs: ['ru', 'uz', 'en'],
+  title: 'Рабочие навыки',
+  intro,
+  experience: { question, options: ['Нет', 'Меньше года', '1–3 года', 'Больше 3 лет'] },
+  screens: [screen],
+  score,
+});
+</script>
+</body>
+</html>
