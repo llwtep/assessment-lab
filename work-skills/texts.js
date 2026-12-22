@@ -35,11 +35,7 @@ export const UI = {
 export const PARTS = {
     instructions: {
         name: w('Работа по инструкции', "Ko'rsatma bo'yicha ishlash", 'Кўрсатма бўйича ишлаш', 'Working by the rules'),
-        how: w('Прочитайте правила и решите, что делать. Правила будут в каждом задании.', "Qoidalarni o'qing va nima qilishni tanlang. Qoidalar har bir topshiriqda bo'ladi.", 'Қоидаларни ўқинг ва нима қилишни танланг. Қоидалар ҳар бир топшириқда бўлади.', 'Read the rules and decide what to do. The rules stay on the screen in every task.'),
-        sample: {
-            text: w('Привезли 10 коробок сахара из 10. Коробки целые.', '10 ta qutidan 10 ta shakar keldi. Qutilar butun.', '10 та қутидан 10 та шакар келди. Қутилар бутун.', '10 boxes of sugar came out of 10. The boxes are whole.'),
-            answer: w('Ответ: принять. Всё в порядке, правило 1.', 'Javob: qabul qilish. Hammasi joyida, 1-qoida.', 'Жавоб: қабул қилиш. Ҳаммаси жойида, 1-қоида.', 'Answer: accept. All is well, rule 1.'),
-        },
+        how: w('Прочитайте правила и решайте только по ним, даже если на вашей работе делают иначе. Правила будут в каждом задании. Сначала одно пробное задание.', "Qoidalarni o'qing va faqat ular bo'yicha tanlang, ishingizda boshqacha qilinsa ham. Qoidalar har bir topshiriqda bo'ladi. Avval bitta sinov topshirig'i.", 'Қоидаларни ўқинг ва фақат улар бўйича танланг, ишингизда бошқача қилинса ҳам. Қоидалар ҳар бир топшириқда бўлади. Аввал битта синов топшириғи.', 'Read the rules and decide only by them, even if it is done differently where you work. The rules stay on the screen in every task. First comes one practice task.'),
     },
     checking: {
         name: w('Сверка', 'Solishtirish', 'Солиштириш', 'Checking'),
@@ -68,7 +64,7 @@ export const RULES = {
             w('Всё в порядке: принять.', 'Hammasi joyida: qabul qilish.', 'Ҳаммаси жойида: қабул қилиш.', 'All is well: accept.'),
             w('Привезли меньше: принять и записать.', 'Kam keldi: qabul qilib, yozish.', 'Кам келди: қабул қилиб, ёзиш.', 'Fewer came: accept and write it down.'),
             w('Коробки порваны: не принимать.', 'Qutilar yirtilgan: qabul qilmaslik.', 'Қутилар йиртилган: қабул қилмаслик.', 'Boxes are torn: do not accept.'),
-            w('Заморозка теплее −18°: не принимать.', 'Muzlatilgan tovar −18° dan iliq: qabul qilmaslik.', 'Музлатилган товар −18° дан илиқ: қабул қилмаслик.', 'Frozen goods warmer than −18°: do not accept.'),
+            w('Заморозка должна быть −18° или холоднее, например −20°. Теплее, например −10°: не принимать.', "Muzlatilgan tovar −18° yoki undan sovuq bo'lishi kerak, masalan −20°. Iliqroq bo'lsa, masalan −10°: qabul qilmaslik.", 'Музлатилган товар −18° ёки ундан совуқ бўлиши керак, масалан −20°. Илиқроқ бўлса, масалан −10°: қабул қилмаслик.', 'Frozen goods must be −18° or colder, for example −20°. Warmer, for example −10°: do not accept.'),
             w('Две проблемы сразу: позвать старшего.', 'Birdan ikkita muammo: kattani chaqirish.', 'Бирдан иккита муаммо: каттани чақириш.', 'Two problems at once: call the supervisor.'),
         ],
     },
@@ -83,6 +79,13 @@ export const RULES = {
             w('Не оплачен: не отправлять, даже срочный.', "To'lanmagan: shoshilinch bo'lsa ham jo'natmaslik.", 'Тўланмаган: шошилинч бўлса ҳам жўнатмаслик.', 'Not paid: do not send, even if urgent.'),
         ],
     },
+};
+/** The practice case before the first set, and the page after it. It says the right answer to everyone and gives no mark
+ * (A3): reading a temperature below zero is learned here, not lost points on. */
+export const PRACTICE_WORDS = {
+    task: w('Пробное задание, без оценки', "Sinov topshirig'i, baholanmaydi", 'Синов топшириғи, баҳоланмайди', 'Practice task, not scored'),
+    name: w('Правильный ответ: не принимать', "To'g'ri javob: qabul qilmaslik", 'Тўғри жавоб: қабул қилмаслик', 'The right answer: do not accept'),
+    how: w('Мороженое заморожено до −12°. Это теплее, чем −18°, поэтому работает правило 4. Дальше задания с оценкой.', 'Muzqaymoq harorati −12°. Bu −18° dan iliqroq, shuning uchun 4-qoida ishlaydi. Keyingi topshiriqlar baholanadi.', 'Музқаймоқ ҳарорати −12°. Бу −18° дан илиқроқ, шунинг учун 4-қоида ишлайди. Кейинги топшириқлар баҳоланади.', 'The ice cream is at −12°. That is warmer than −18°, so rule 4 applies. The next tasks are scored.'),
 };
 /** Shown between the two sets, so nobody goes on by the old rules. */
 export const NEW_RULES = {
@@ -123,7 +126,8 @@ export const GOODS = {
     fish: w('Замороженная рыба', 'Muzlatilgan baliq', 'Музлатилган балиқ', 'Frozen fish'),
     berries: w('Замороженная ягода', 'Muzlatilgan reza meva', 'Музлатилган реза мева', 'Frozen berries'),
     oil: w('Подсолнечное масло', "Kungaboqar yog'i", 'Кунгабоқар ёғи', 'Sunflower oil'),
-    vegetables: w('Замороженные овощи', 'Muzlatilgan sabzavot', 'Музлатилган сабзавот', 'Frozen vegetables'),
+    sugar: w('Сахар', 'Shakar', 'Шакар', 'Sugar'),
+    icecream: w('Мороженое', 'Muzqaymoq', 'Музқаймоқ', 'Ice cream'),
 };
 // ---------------------------------------------------------------- part 2: the lines of a table
 export const FIELDS = {

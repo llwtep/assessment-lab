@@ -11,10 +11,11 @@
 import { GAME_TIME_UP, } from './contract.js';
 import { moduleLimitMs, } from './contract.js';
 import { seeded, shuffled } from './seeded.js';
-import { ACTION_WORDS, CASE_ACTIONS, DEED_IDS, FACT, FIELDS, GOODS, NEW_RULES, PARTS, PART_IDS, RECRUITER, RULES, SCENES, SCENE_IDS, UI, textSetOf, } from './texts.js';
+import { ACTION_WORDS, CASE_ACTIONS, DEED_IDS, FACT, FIELDS, GOODS, NEW_RULES, PARTS, PRACTICE_WORDS, PART_IDS, RECRUITER, RULES, SCENES, SCENE_IDS, UI, textSetOf, } from './texts.js';
 export const WORK_SKILLS_META = {
     id: 'work-skills',
-    version: 1,
+    // 2: a practice case first, the frozen goods rule with examples, one frozen case fewer
+    version: 2,
     title: RECRUITER.title,
     minutes: 15,
     languages: ['ru', 'uz', 'en'],
@@ -49,13 +50,15 @@ export const CASES = {
     'case-2': delivery('fish', 32, 32, -18),
     'case-3': delivery('berries', 45, 45, -14),
     'case-4': delivery('oil', 80, 79, 18, 3),
-    'case-5': delivery('vegetables', 50, 48, -21),
+    'case-5': delivery('sugar', 50, 48, 19),
     'case-6': order('318', '15:20', true, true, 12),
     'case-7': order('324', '09:15', true, false, 4),
     'case-8': order('331', '13:40', false, true, 20),
     'case-9': order('347', '16:05', true, true, 24),
     'case-10': order('352', '11:50', false, true, 18),
 };
+/** Tried before the first set and never scored: the page after it explains the answer. */
+export const PRACTICE = delivery('icecream', 24, 24, -12);
 /** What the rules on the screen say to do. */
 export function rightAction(c) {
     if (c.set === 'send') {
@@ -152,7 +155,7 @@ export const ALLOWED = {
     drill: ['b', 'd'],
 };
 const isScene = (id) => SCENE_IDS.some((s) => s === id);
-/** The task a screen shows; null for a screen with no answer (the start and the page before each part). */
+/** The scored task a screen shows; null for the others (the start, the practice, the page before each part). */
 function itemOf(id) {
     const facts = CASES[id];
     if (facts)
@@ -169,6 +172,8 @@ export function screensOf(seed) {
     return [
         'start',
         'receive',
+        'practice',
+        'explained',
         ...mixed(casesOf('receive'), 'receive'),
         'send',
         ...mixed(casesOf('send'), 'send'),
@@ -243,7 +248,11 @@ function screenOf(input, data) {
     const head = {
         name: say(PARTS[part].name),
         part: fill(say(UI.part), { n: PART_IDS.indexOf(part) + 1, total: PART_IDS.length }),
-        task: item ? fill(say(UI.task), { n: own.indexOf(id) + 1, total: own.length }) : null,
+        task: item
+            ? fill(say(UI.task), { n: own.indexOf(id) + 1, total: own.length })
+            : id === 'practice'
+                ? say(PRACTICE_WORDS.task)
+                : null,
         // the bar on top: how many tasks each part has, and how many are behind
         bar: PART_IDS.map((p) => screens.filter((s) => itemOf(s)?.part === p).length),
         done: screens.slice(0, data.at).filter((s) => itemOf(s)).length,
@@ -252,37 +261,38 @@ function screenOf(input, data) {
         title: say(RULES[rules].title),
         items: RULES[rules].rules.map(say),
     });
+    const caseScreen = (facts) => ({
+        id,
+        data: {
+            kind: 'case',
+            head,
+            prompt: say(UI.what),
+            rules: rulesOf(facts.set),
+            card: { title: say(RULES[facts.set].card), facts: factsOf(facts, say) },
+            options: CASE_ACTIONS[facts.set].map((a) => ({ id: a, text: say(ACTION_WORDS[a]) })),
+            ui,
+        },
+    });
+    if (id === 'practice')
+        return caseScreen(PRACTICE);
     if (!item) {
-        const fresh = id === 'send';
-        const sample = fresh ? undefined : PARTS[part].sample;
+        const sample = PARTS[part].sample;
+        const words = id === 'send' ? NEW_RULES : id === 'explained' ? PRACTICE_WORDS : PARTS[part];
         return {
             id,
             data: {
                 kind: 'intro',
                 head,
-                name: say(fresh ? NEW_RULES.name : PARTS[part].name),
-                how: say(fresh ? NEW_RULES.how : PARTS[part].how),
-                rules: id === 'receive' || id === 'send' ? rulesOf(id) : null,
+                name: say(words.name),
+                how: say(words.how),
+                rules: part === 'instructions' ? rulesOf(id === 'send' ? 'send' : 'receive') : null,
                 sample: sample ? { title: say(UI.example), text: say(sample.text), answer: say(sample.answer) } : null,
                 ui,
             },
         };
     }
-    if (item.part === 'instructions') {
-        const { facts } = item;
-        return {
-            id,
-            data: {
-                kind: 'case',
-                head,
-                prompt: say(UI.what),
-                rules: rulesOf(facts.set),
-                card: { title: say(RULES[facts.set].card), facts: factsOf(facts, say) },
-                options: CASE_ACTIONS[facts.set].map((a) => ({ id: a, text: say(ACTION_WORDS[a]) })),
-                ui,
-            },
-        };
-    }
+    if (item.part === 'instructions')
+        return caseScreen(item.facts);
     if (item.part === 'checking') {
         return {
             id,
@@ -368,6 +378,10 @@ function play(input, state, move) {
     }
     const next = { ...data, at: data.at + 1, lastMs: move.atMs };
     const item = itemOf(screen);
+    if (screen === 'practice') {
+        const tried = pickedOf({ part: 'instructions', facts: PRACTICE }, move);
+        return typeof tried === 'string' ? refuse(tried) : { ok: true, ...stepOf(input, next) };
+    }
     if (!item)
         return move.choice === GO ? { ok: true, ...stepOf(input, next) } : refuse('not_allowed');
     const picked = pickedOf(item, move);
